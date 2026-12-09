@@ -96,6 +96,8 @@
         const successEl = document.getElementById("callback-success");
         const errorEl = document.getElementById("callback-error");
         const phoneInput = document.getElementById("lead-phone");
+        let activeProductSlug = null;
+        document.addEventListener("click", (ev) => { const btn = ev.target.closest("[data-open-callback]"); if (btn) { activeProductSlug = btn.dataset.productSlug || null; } }, true);
 
         phoneInput?.addEventListener("input", () => {
             let val = phoneInput.value.replace(/[^\d+]/g, "");
@@ -111,7 +113,9 @@
             const payload = {
                 name: form.elements["name"]?.value.trim() || "",
                 phone: form.elements["phone"]?.value.trim() || "",
-                agreed: Boolean(form.elements["agreed"]?.checked)
+                agreed: Boolean(form.elements["agreed"]?.checked),
+                product_slug: activeProductSlug,
+                source_url: window.location.pathname
             };
 
             try {

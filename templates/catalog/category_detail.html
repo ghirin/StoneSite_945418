@@ -13,6 +13,9 @@
             <h1 class="text-3xl md:text-5xl font-light uppercase tracking-wider text-stone-100 mt-3">
                 {{ category.name }}
             </h1>
+            {% if category.description %}
+                <p class="text-sm text-stone-400 mt-3 max-w-2xl">{{ category.description }}</p>
+            {% endif %}
         </div>
         <button type="button" data-open-callback
                 class="self-start sm:self-auto rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-medium px-5 py-2.5 text-xs uppercase tracking-widest transition">
@@ -22,25 +25,46 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-api-endpoint="/api/v1/products/?category={{ category.slug }}">
         {% for product in products %}
-            <a href="{% url 'catalog:product_detail' product.slug %}"
-               class="group rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 overflow-hidden transition">
-                <div class="aspect-[4/3] bg-stone-800 overflow-hidden">
-                    {% if product.image %}
-                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    {% else %}
-                        <img src="{% static 'img/project-placeholder.jpg' %}" alt="{{ product.name }}" class="w-full h-full object-cover">
-                    {% endif %}
+            <article class="group rounded-2xl bg-stone-900/90 border border-stone-800 hover:border-amber-400/60 overflow-hidden transition flex flex-col justify-between">
+                <a href="{% url 'catalog:product_detail' product.slug %}" class="block">
+                    <div class="aspect-[4/3] bg-stone-800 overflow-hidden">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        {% else %}
+                            <img src="{% static 'img/hero-stone.jpg' %}" alt="{{ product.name }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <div class="flex items-center justify-between gap-2 text-xs text-stone-400">
+                            <span>{{ product.origin_region|default:category.name }}</span>
+                            {% if product.thickness_mm %}<span>{{ product.thickness_mm }}</span>{% endif %}
+                        </div>
+                        <h2 class="text-lg font-medium uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">
+                            {{ product.name }}
+                        </h2>
+                        {% if product.summary %}
+                            <p class="text-xs text-stone-400 line-clamp-2 leading-relaxed">{{ product.summary }}</p>
+                        {% endif %}
+                    </div>
+                </a>
+                <div class="px-6 pb-6 pt-3 border-t border-stone-800/80 flex items-center justify-between gap-4">
+                    <div>
+                        {% if product.price %}
+                            <span class="text-base font-mono text-amber-400">{{ product.price }}</span>
+                            <span class="text-xs text-stone-400">/ {{ product.get_unit_display }}</span>
+                        {% else %}
+                            <span class="text-xs text-stone-400">{% trans "Цена по запросу" %}</span>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'catalog:product_detail' product.slug %}"
+                       class="text-xs uppercase tracking-widest text-stone-200 hover:text-amber-400 transition">
+                        {% trans "Подробнее" %} &rarr;
+                    </a>
                 </div>
-                <div class="p-5 flex items-center justify-between gap-4">
-                    <h2 class="text-base uppercase tracking-wider text-stone-100">{{ product.name }}</h2>
-                    {% if product.price %}
-                        <span class="text-sm font-mono text-amber-400">{{ product.price }}</span>
-                    {% endif %}
-                </div>
-            </a>
+            </article>
         {% empty %}
             <div class="col-span-full rounded-2xl bg-stone-900/70 border border-stone-800 p-8 text-stone-400 text-sm">
-                {% trans "Позиции в этой категории появятся после подключения каталога или заполнения базы." %}
+                {% trans "Позиции в этой категории пока не добавлены." %}
             </div>
         {% endfor %}
     </div>
