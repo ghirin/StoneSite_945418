@@ -1,7 +1,7 @@
 {% load i18n %}
 
 <div id="callback-modal"
-     data-callback-url="/api/v1/leads/callback"
+     data-callback-url="http://127.0.0.1:8001/api/v1/leads/callback"
      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
      role="dialog" aria-modal="true" aria-labelledby="callback-title">
     <div class="w-full max-w-md rounded-2xl bg-stone-900 border border-stone-800 p-6 md:p-8 text-stone-100 relative">
@@ -115,7 +115,7 @@
             };
 
             try {
-                const url = modal.dataset.callbackUrl || "/api/v1/leads/callback";
+                let url = modal.dataset.callbackUrl || "http://127.0.0.1:8001/api/v1/leads/callback"; if (url.startsWith("/")) { url = "http://127.0.0.1:8001" + url; }
                 const res = await fetch(url, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
