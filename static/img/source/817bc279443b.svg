@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="11" viewBox="0 0 16 11">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="Menuwhitethin.svg" class="cls-1" d="M184,73V72h16v1H184Zm0,5V77h16v1H184Zm0,5V82h16v1H184Z" transform="translate(-184 -72)"/>
+</svg>

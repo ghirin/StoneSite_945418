@@ -1,0 +1,136 @@
+{% load i18n %}
+
+<div id="callback-modal"
+     data-callback-url="/api/v1/leads/callback"
+     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+     role="dialog" aria-modal="true" aria-labelledby="callback-title">
+    <div class="w-full max-w-md rounded-2xl bg-stone-900 border border-stone-800 p-6 md:p-8 text-stone-100 relative">
+        <button type="button" data-close-callback
+                class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl leading-none"
+                aria-label="{% trans 'Закрыть' %}">&times;</button>
+
+        <h3 id="callback-title" class="text-2xl font-light uppercase tracking-wide mb-2">
+            {% trans "Онлайн-заявка" %}
+        </h3>
+        <p class="text-xs text-stone-400 mb-6">
+            {% trans "Мы свяжемся с Вами в течение 10–15 минут!" %}
+        </p>
+
+        <form id="callback-form" class="space-y-4">
+            <div>
+                <label class="block text-xs text-stone-400 mb-1" for="lead-name">{% trans "Ваше имя" %}</label>
+                <input id="lead-name" name="name" type="text" placeholder="{% trans 'Ваше имя' %}"
+                       class="w-full rounded-lg bg-stone-950 border border-stone-800 px-4 py-2.5 text-sm text-stone-100 focus:border-amber-400 focus:outline-none">
+            </div>
+
+            <div>
+                <label class="block text-xs text-stone-400 mb-1" for="lead-phone">{% trans "Телефон" %} *</label>
+                <input id="lead-phone" name="phone" type="tel" required placeholder="+___ __ ___ ____"
+                       class="w-full rounded-lg bg-stone-950 border border-stone-800 px-4 py-2.5 text-sm text-stone-100 focus:border-amber-400 focus:outline-none">
+            </div>
+
+            <label class="flex items-start gap-2.5 text-xs text-stone-400 cursor-pointer">
+                <input type="checkbox" name="agreed" required class="mt-0.5 rounded border-stone-700 bg-stone-950 text-amber-400">
+                <span>{% trans "Я ознакомлен(а) с пользовательским соглашением" %} *</span>
+            </label>
+
+            <button type="submit"
+                    class="w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-medium py-3 text-xs uppercase tracking-widest transition">
+                {% trans "Отправить запрос" %}
+            </button>
+        </form>
+
+        <p id="callback-success" class="hidden mt-4 text-sm text-emerald-400">
+            {% trans "Спасибо! Форма отправлена." %}
+        </p>
+        <p id="callback-error" class="hidden mt-4 text-sm text-rose-400"></p>
+    </div>
+</div>
+<script>
+(() => {
+    if (window.__stoneCallbackInit) return;
+    window.__stoneCallbackInit = true;
+
+    const getModal = () => document.getElementById("callback-modal");
+
+    const setModalOpen = (open) => {
+        const modal = getModal();
+        if (!modal) return;
+        if (open) {
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            modal.style.display = "flex";
+            const input = modal.querySelector("input[name='phone'], input, textarea, select");
+            if (input) setTimeout(() => input.focus(), 30);
+        } else {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            modal.style.display = "none";
+        }
+    };
+
+    document.addEventListener("click", (e) => {
+        if (e.target.closest("[data-open-callback]")) {
+            e.preventDefault();
+            setModalOpen(true);
+            return;
+        }
+        const modal = getModal();
+        if (modal && modal.style.display !== "none" && !modal.classList.contains("hidden")) {
+            if (e.target === modal || e.target.closest("[data-close-callback]")) {
+                e.preventDefault();
+                setModalOpen(false);
+            }
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setModalOpen(false);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("callback-form");
+        const modal = getModal();
+        if (!form || !modal) return;
+
+        const successEl = document.getElementById("callback-success");
+        const errorEl = document.getElementById("callback-error");
+        const phoneInput = document.getElementById("lead-phone");
+
+        phoneInput?.addEventListener("input", () => {
+            let val = phoneInput.value.replace(/[^\d+]/g, "");
+            if (val && !val.startsWith("+")) val = "+" + val;
+            phoneInput.value = val;
+        });
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            successEl?.classList.add("hidden");
+            errorEl?.classList.add("hidden");
+
+            const payload = {
+                name: form.elements["name"]?.value.trim() || "",
+                phone: form.elements["phone"]?.value.trim() || "",
+                agreed: Boolean(form.elements["agreed"]?.checked)
+            };
+
+            try {
+                const url = modal.dataset.callbackUrl || "/api/v1/leads/callback";
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                form.reset();
+                successEl?.classList.remove("hidden");
+            } catch (err) {
+                if (errorEl) {
+                    errorEl.textContent = "Не удалось отправить заявку. Попробуйте позже.";
+                    errorEl.classList.remove("hidden");
+                }
+            }
+        });
+    });
+})();
+</script>

@@ -1,0 +1,135 @@
+{% load i18n static %}
+
+<section id="portfolio-section" class="py-16 md:py-24 bg-stone-950 border-t border-stone-800/80">
+    <div class="max-w-7xl mx-auto px-6 space-y-12">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <span class="text-xs uppercase tracking-[0.25em] text-amber-400 block mb-2">
+                    {% trans "Портфолио" %}
+                </span>
+                <h2 class="text-3xl md:text-4xl font-light uppercase tracking-wider text-stone-100">
+                    {% trans "Выполненные работы" %}
+                </h2>
+            </div>
+
+            <button type="button" data-open-callback
+                    class="self-start sm:self-auto rounded-lg border border-amber-400/60 text-amber-300 hover:bg-amber-400 hover:text-stone-950 px-5 py-2.5 text-xs uppercase tracking-widest transition">
+                {% trans "Заказать звонок" %}
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-api-endpoint="/api/v1/portfolio/?featured=true">
+            {% for project in portfolio_projects %}
+                {% if project.image %}
+                    {% static 'img/project-placeholder.jpg' as fallback_proj_img %}
+                    <article data-lightbox-src="{{ project.image.url }}" data-lightbox-title="{{ project.title }}"
+                             class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
+                        <div class="aspect-[3/2] overflow-hidden bg-stone-800">
+                            <img src="{{ project.image.url }}" alt="{{ project.title }}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-5 flex items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-base uppercase tracking-wider text-stone-100">{{ project.title }}</h3>
+                                {% if project.stone_summary %}
+                                    <p class="text-xs text-stone-400 mt-1">{{ project.stone_summary }}</p>
+                                {% endif %}
+                            </div>
+                            <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                        </div>
+                    </article>
+                {% else %}
+                    <article data-lightbox-src="{% static 'img/project-placeholder.jpg' %}" data-lightbox-title="{{ project.title }}"
+                             class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
+                        <div class="aspect-[3/2] overflow-hidden bg-stone-800">
+                            <img src="{% static 'img/project-placeholder.jpg' %}" alt="{{ project.title }}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-5 flex items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-base uppercase tracking-wider text-stone-100">{{ project.title }}</h3>
+                                {% if project.stone_summary %}
+                                    <p class="text-xs text-stone-400 mt-1">{{ project.stone_summary }}</p>
+                                {% endif %}
+                            </div>
+                            <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                        </div>
+                    </article>
+                {% endif %}
+            {% empty %}
+                <article data-lightbox-src="{% static 'img/project-304.jpg' %}" data-lightbox-title="{% trans 'Проект №304' %}"
+                         class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
+                    <div class="aspect-[3/2] overflow-hidden bg-stone-800">
+                        <img src="{% static 'img/project-304.jpg' %}" alt="{% trans 'Проект №304' %}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between">
+                        <h3 class="text-base uppercase tracking-wider text-stone-100">{% trans "Проект №304" %}</h3>
+                        <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                    </div>
+                </article>
+                <article data-lightbox-src="{% static 'img/project-208.jpg' %}" data-lightbox-title="{% trans 'Проект №208' %}"
+                         class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
+                    <div class="aspect-[3/2] overflow-hidden bg-stone-800">
+                        <img src="{% static 'img/project-208.jpg' %}" alt="{% trans 'Проект №208' %}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between">
+                        <h3 class="text-base uppercase tracking-wider text-stone-100">{% trans "Проект №208" %}</h3>
+                        <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                    </div>
+                </article>
+                <article data-lightbox-src="{% static 'img/project-506.jpg' %}" data-lightbox-title="{% trans 'Проект №506' %}"
+                         class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
+                    <div class="aspect-[3/2] overflow-hidden bg-stone-800">
+                        <img src="{% static 'img/project-506.jpg' %}" alt="{% trans 'Проект №506' %}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex items-center justify-between">
+                        <h3 class="text-base uppercase tracking-wider text-stone-100">{% trans "Проект №506" %}</h3>
+                        <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<div id="portfolio-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="max-w-4xl w-full rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden relative">
+        <button type="button" id="close-lightbox" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-stone-950/80 text-stone-200 hover:text-amber-400 text-xl leading-none flex items-center justify-center">&times;</button>
+        <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-stone-950">
+        <div id="lightbox-caption" class="px-6 py-4 text-sm uppercase tracking-wider text-stone-200 border-t border-stone-800"></div>
+    </div>
+</div>
+
+<script>
+(() => {
+    const lb = document.getElementById("portfolio-lightbox");
+    if (!lb) return;
+    const imgEl = document.getElementById("lightbox-img");
+    const capEl = document.getElementById("lightbox-caption");
+    const closeBtn = document.getElementById("close-lightbox");
+
+    document.querySelectorAll("[data-lightbox-src]").forEach((card) => {
+        card.addEventListener("click", () => {
+            imgEl.src = card.dataset.lightboxSrc;
+            imgEl.alt = card.dataset.lightboxTitle || "";
+            capEl.textContent = card.dataset.lightboxTitle || "";
+            lb.classList.remove("hidden");
+            lb.classList.add("flex");
+        });
+    });
+
+    const hide = () => {
+        lb.classList.add("hidden");
+        lb.classList.remove("flex");
+    };
+
+    closeBtn?.addEventListener("click", hide);
+    lb.addEventListener("click", (e) => { if (e.target === lb) hide(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.classList.contains("hidden")) hide(); });
+})();
+</script>

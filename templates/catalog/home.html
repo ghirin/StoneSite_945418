@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Продажа декоративного камня — StonePortal" %}{% endblock %}
+
+{% block content %}
+    {% include "catalog/sections/hero.html" %}
+    {% include "partials/metric_marquee.html" %}
+    {% include "catalog/sections/catalog_preview.html" %}
+    {% include "catalog/sections/about.html" %}
+    {% include "catalog/sections/reviews_steps.html" %}
+    {% include "catalog/sections/trust_partners.html" %}
+    {% include "catalog/sections/portfolio.html" %}
+    {% include "partials/callback_modal.html" %}
+{% endblock %}

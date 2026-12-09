@@ -1,0 +1,92 @@
+{% load i18n static %}
+
+<section id="about-section" class="py-16 md:py-24 border-t border-stone-800/80">
+    <div class="max-w-7xl mx-auto px-6 space-y-16">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-5 space-y-8">
+                <h2 class="text-3xl md:text-5xl font-light uppercase tracking-wider text-stone-100">
+                    {% trans "О компании" %}
+                </h2>
+
+                <div class="flex flex-wrap items-baseline gap-3 text-stone-300">
+                    <span class="text-sm uppercase tracking-widest text-stone-400">
+                        {% trans "Работаем с" %}
+                    </span>
+                    <span class="text-4xl md:text-5xl font-light text-amber-400">
+                        {{ site_settings.founded_year|default:"2006" }}
+                    </span>
+                    <span class="text-sm uppercase tracking-widest text-stone-400">
+                        {% trans "года" %}
+                    </span>
+                </div>
+
+                <div class="overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 aspect-[3/4]">
+                    <img src="{% static 'img/about-vertical.png' %}"
+                         alt="{% trans 'Склад и образцы камня' %}"
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-8">
+                <div class="overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 aspect-[3/2]">
+                    <img src="{% static 'img/about-horizontal.jpg' %}"
+                         alt="{% trans 'Подбор камня для проекта' %}"
+                         class="w-full h-full object-cover">
+                </div>
+
+                <div class="bg-stone-900/70 border border-stone-800 rounded-2xl p-6 md:p-8 text-stone-300 leading-relaxed text-sm md:text-base">
+                    {% if site_settings.about_text %}
+                        {{ site_settings.about_text|linebreaksbr }}
+                    {% else %}
+                        {% blocktrans %}
+                        Добро пожаловать в нашу компанию, лидера в области продажи строительного камня и облицовочных материалов. Мы предлагаем широкий выбор продукции, включая более 300 видов камня, что позволяет реализовать любые дизайнерские идеи. Благодаря многолетнему опыту и высокому качеству изделий, мы завоевали доверие клиентов в 20 странах. Оперативная доставка и индивидуальный подход — наши приоритеты. Выбирайте надежные материалы для создания прочных и эстетичных проектов вместе с нами!
+                        {% endblocktrans %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for adv in company_advantages %}
+                <div class="rounded-2xl bg-stone-900/80 border border-stone-800 p-6 md:p-8 flex items-start gap-6">
+                    <span class="text-3xl md:text-4xl font-light font-mono text-amber-400/80 leading-none">
+                        {{ forloop.counter|stringformat:"02d" }}
+                    </span>
+                    <div class="space-y-2">
+                        <h3 class="text-lg uppercase tracking-wider text-stone-100">
+                            {{ adv.title }}
+                        </h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">
+                            {{ adv.description }}
+                        </p>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="rounded-2xl bg-stone-900/80 border border-stone-800 p-6 md:p-8 flex items-start gap-6">
+                    <span class="text-3xl md:text-4xl font-light font-mono text-amber-400/80 leading-none">01</span>
+                    <div class="space-y-2">
+                        <h3 class="text-lg uppercase tracking-wider text-stone-100">
+                            {% trans "Широкий ассортимент" %}
+                        </h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">
+                            {% trans "Более 300 видов камней и материалов для любой строительной задачи." %}
+                        </p>
+                    </div>
+                </div>
+                <div class="rounded-2xl bg-stone-900/80 border border-stone-800 p-6 md:p-8 flex items-start gap-6">
+                    <span class="text-3xl md:text-4xl font-light font-mono text-amber-400/80 leading-none">02</span>
+                    <div class="space-y-2">
+                        <h3 class="text-lg uppercase tracking-wider text-stone-100">
+                            {% trans "Индивидуальный подход" %}
+                        </h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">
+                            {% trans "Консультации и помощь в подборе оптимальных решений для вашего проекта." %}
+                        </p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>

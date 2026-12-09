@@ -1,0 +1,49 @@
+{% load i18n static %}
+
+<section id="trust-section" class="border-t border-stone-800/80">
+    <!-- Баннер доверия 250K и цитата -->
+    <div class="bg-stone-900 py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-2">
+                <div class="text-5xl md:text-6xl font-light tracking-tight text-amber-400">
+                    {{ site_settings.clients_count|default:"250K" }}
+                </div>
+                <div class="text-sm uppercase tracking-[0.2em] text-stone-300">
+                    {% trans "постоянных клиентов" %}
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3 border-t lg:border-t-0 lg:border-l border-stone-800 pt-6 lg:pt-0 lg:pl-10">
+                <p class="text-2xl md:text-3xl font-light text-stone-100">
+                    {% trans '"Прочность и красота в каждом камне!"' %}
+                </p>
+                <p class="text-sm md:text-base text-stone-400 leading-relaxed">
+                    {% trans "Природа работала миллионы лет, чтобы создать совершенные узоры и оттенки, которые мы предлагаем вам воплотить в жизнь в вашем интерьере." %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Лента логотипов партнёров и клиентов -->
+    <div class="bg-amber-500/90 text-stone-950 py-8 overflow-hidden" data-api-endpoint="/api/v1/partners/">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap items-center justify-center md:justify-between gap-8">
+                {% for partner in partner_logos %}
+                    <div class="h-12 flex items-center justify-center opacity-90 hover:opacity-100 transition">
+                        {% if partner.logo %}
+                            <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="max-h-10 w-auto object-contain">
+                        {% else %}
+                            <span class="text-xs font-semibold uppercase tracking-widest">{{ partner.name }}</span>
+                        {% endif %}
+                    </div>
+                {% empty %}
+                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 01" %}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 02" %}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 03" %}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 04" %}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 05" %}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>

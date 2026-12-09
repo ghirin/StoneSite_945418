@@ -1,0 +1,102 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StonePortal — Продажа декоративного камня{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0c0a09;
+            color: #f5f5f4;
+        }
+    </style>
+</head>
+<body class="antialiased bg-stone-950 text-stone-100 selection:bg-amber-500/30 selection:text-amber-200">
+
+    <header class="border-b border-stone-800 bg-stone-950/90 backdrop-blur sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+            <a href="/" class="text-lg font-semibold tracking-widest uppercase text-stone-100">
+                Stone<span class="text-amber-400">Portal</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-wider text-stone-400">
+                <a href="/" class="hover:text-amber-400 transition">{% trans "Главная" %}</a>
+                <a href="#catalog-preview" class="hover:text-amber-400 transition">{% trans "Каталог" %}</a>
+                <a href="#about-section" class="hover:text-amber-400 transition">{% trans "О нас" %}</a>
+                <a href="#reviews-section" class="hover:text-amber-400 transition">{% trans "Отзывы" %}</a>
+                <a href="#portfolio-section" class="hover:text-amber-400 transition">{% trans "Работы" %}</a>
+            </nav>
+
+            <button type="button" data-open-callback
+                    class="rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-medium px-4 py-2 text-xs uppercase tracking-widest transition">
+                {% trans "Заказать звонок" %}
+            </button>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-stone-800 bg-stone-950 py-10 text-center text-xs text-stone-500">
+        <div class="max-w-7xl mx-auto px-6">
+            &copy; 2026 StonePortal. {% trans "Продажа декоративного камня" %}.
+        </div>
+    </footer>
+
+<script>
+(() => {
+    if (window.__stoneModalBound) return;
+    window.__stoneModalBound = true;
+
+    const getModal = () => document.getElementById("callback-modal");
+
+    const openCallbackModal = () => {
+        const modal = getModal();
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        modal.style.setProperty("display", "flex", "important");
+        modal.style.setProperty("z-index", "99999", "important");
+        const firstField = modal.querySelector("#lead-phone, #lead-name, input, textarea, select");
+        if (firstField) setTimeout(() => firstField.focus(), 50);
+    };
+
+    const closeCallbackModal = () => {
+        const modal = getModal();
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        modal.style.setProperty("display", "none", "important");
+    };
+
+    document.addEventListener("click", (e) => {
+        if (e.target.closest("[data-open-callback]")) {
+            e.preventDefault();
+            e.stopPropagation();
+            openCallbackModal();
+            return;
+        }
+
+        const modal = getModal();
+        if (!modal) return;
+        const isVisible = getComputedStyle(modal).display !== "none";
+        if (isVisible && (e.target === modal || e.target.closest("[data-close-callback]"))) {
+            e.preventDefault();
+            closeCallbackModal();
+        }
+    }, true);
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            closeCallbackModal();
+        }
+    });
+})();
+</script>
+</body>
+</html>
