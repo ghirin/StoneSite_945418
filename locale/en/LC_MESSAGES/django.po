@@ -1,0 +1,905 @@
+msgid ""
+msgstr "Project-Id-Version: StonePortal\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: en\n"
+
+msgid "\"Прочность и красота в каждом камне!\""
+msgstr "\"Strength and beauty in every stone!\""
+
+msgid "180+"
+msgstr "180+"
+
+msgid "25 metų"
+msgstr ""
+
+msgid "25 лет"
+msgstr "25 years"
+
+msgid "250K клиентов"
+msgstr "250K clients"
+
+msgid "300+ видов камня"
+msgstr "300+ stone varieties"
+
+msgid "48ч"
+msgstr "48h"
+
+msgid "Catalog"
+msgstr "Catalog"
+
+msgid "Copyright © 2026 StonePortal. Все права защищены."
+msgstr "Copyright © 2026 StonePortal. All rights reserved."
+
+msgid "StonePortal — Натуральный и декоративный камень"
+msgstr ""
+
+msgid "StonePortal — Продажа декоративного камня"
+msgstr "StonePortal — Decorative Stone Sales"
+
+msgid "URL API шлюза WhatsApp"
+msgstr ""
+
+msgid "WhatsApp Phone Number ID (опционально)"
+msgstr ""
+
+msgid "on-line заявка"
+msgstr "Online inquiry"
+
+msgid "Аватар"
+msgstr ""
+
+msgid "Автор"
+msgstr ""
+
+msgid "Активен"
+msgstr ""
+
+msgid "Активно"
+msgstr ""
+
+msgid "Артикул"
+msgstr "SKU"
+
+msgid "Ассортимент"
+msgstr "Assortment"
+
+msgid "Без имени"
+msgstr ""
+
+msgid "Безупречной репутации"
+msgstr "Impeccable reputation"
+
+msgid "Более"
+msgstr "Over"
+
+msgid "Более 25 лет безупречной репутации"
+msgstr "Over 25 years of impeccable reputation"
+
+msgid "Более 300 видов камней и материалов для любой строительной задачи."
+msgstr "Over 300 types of stone and materials for any construction task."
+
+msgid "В наличии"
+msgstr "In stock"
+
+msgid "В наличии на складе"
+msgstr "In stock"
+
+msgid "В работе"
+msgstr ""
+
+msgid "ВАЛУНЫ"
+msgstr "BOULDERS"
+
+msgid "Валуны"
+msgstr "Boulders"
+
+msgid "Ваше имя"
+msgstr "Your name"
+
+msgid "Все категории"
+msgstr "All categories"
+
+msgid "Все назначения"
+msgstr "All applications"
+
+msgid "Все права защищены."
+msgstr "All rights reserved."
+
+msgid "Выполненная работа"
+msgstr "Completed project"
+
+msgid "Выполненные работы"
+msgstr "Completed projects"
+
+msgid "Выполненный проект"
+msgstr ""
+
+msgid "Выполненных работ"
+msgstr "Completed projects"
+
+msgid "ГАЛЬКА"
+msgstr "PEBBLES"
+
+msgid "ГРАНИТ"
+msgstr "GRANITE"
+
+msgid "Галерея товара"
+msgstr ""
+
+msgid "Галька"
+msgstr "Pebbles"
+
+msgid "Главная"
+msgstr "Home"
+
+msgid "Год основания"
+msgstr ""
+
+msgid "Гранит"
+msgstr "Granite"
+
+msgid "Гранит и плитняк"
+msgstr "Granite and flagstone"
+
+msgid "Дата отзыва"
+msgstr ""
+
+msgid "Декоративный природный камень"
+msgstr "Decorative natural stone"
+
+msgid "Добро пожаловать в нашу компанию, лидера в области продажи строительного камня и облицовочных материалов. Мы предлагаем широкий выбор продукции, включая более 300 видов камня, что позволяет реализовать любые дизайнерские идеи. Благодаря многолетнему опыту и высокому качеству изделий, мы завоевали доверие клиентов в 20 странах. Оперативная доставка и индивидуальный подход — наши приоритеты. Выбирайте надежные материалы для создания прочных и эстетичных проектов вместе с нами!"
+msgstr "Welcome to our company, a leader in building stone and cladding materials. We offer a wide selection of products, including over 300 stone varieties, bringing any design vision to life. Backed by years of experience and high craftsmanship, we have earned the trust of clients across 20 countries. Fast delivery and an individual approach are our priorities. Choose reliable materials to build durable, aesthetic projects with us!"
+
+msgid "Дополнительные фото товара."
+msgstr ""
+
+msgid "Доставка от 48 часов"
+msgstr "Delivery from 48 hours"
+
+msgid "Единица измерения"
+msgstr "Unit"
+
+msgid "Заголовок"
+msgstr ""
+
+msgid "Заголовок шага"
+msgstr ""
+
+msgid "Заказ образцов"
+msgstr ""
+
+msgid "Заказать звонок"
+msgstr "Request a call"
+
+msgid "Заказать расчёт"
+msgstr "Request a quote"
+
+msgid "Заказать расчёт / звонок"
+msgstr "Request quote / callback"
+
+msgid "Закрыть"
+msgstr "Close"
+
+msgid "Заявка клиента"
+msgstr "Client request"
+
+msgid "Заявка на обратный звонок / расчёт с поддержкой международных номеров."
+msgstr ""
+
+msgid "Заявки клиентов"
+msgstr "Client requests"
+
+msgid "Имя"
+msgstr ""
+
+msgid "Индивидуальный подход"
+msgstr "Individual approach"
+
+msgid "Интерьер и камины"
+msgstr "Interior & fireplaces"
+
+msgid "Использованный камень"
+msgstr ""
+
+msgid "КОНТРОЛЬ КАЧЕСТВА"
+msgstr "QUALITY CONTROL"
+
+msgid "Как мы работаем"
+msgstr "How we work"
+
+msgid "Каталог"
+msgstr "Catalog"
+
+msgid "Каталог камня"
+msgstr "Stone catalog"
+
+msgid "Каталог образцов камня"
+msgstr "Stone sample catalog"
+
+msgid "Категории камня"
+msgstr "Stone categories"
+
+msgid "Категория"
+msgstr ""
+
+msgid "Категория декоративного и строительного камня."
+msgstr ""
+
+msgid "Категория камня"
+msgstr "Stone category"
+
+msgid "Кейс выполненных работ."
+msgstr ""
+
+msgid "Ключевые преимущества"
+msgstr "Key advantages"
+
+msgid "Коллекция натурального камня"
+msgstr "Natural Stone Collection"
+
+msgid "Комментарий"
+msgstr ""
+
+msgid "Консультации и помощь в подборе оптимальных решений для вашего проекта."
+msgstr "Consultations and help choosing the best solutions for your project."
+
+msgid "Консультация и выбор"
+msgstr "Consultation and selection"
+
+msgid "Консультируем на всех этапах укладки и ухода."
+msgstr "We advise through every stage of installation and care."
+
+msgid "Контактный email"
+msgstr ""
+
+msgid "Контактный телефон"
+msgstr ""
+
+msgid "Контакты"
+msgstr "Contacts"
+
+msgid "Контроль качества"
+msgstr "Quality control"
+
+msgid "Краткое описание"
+msgstr "Summary"
+
+msgid "Краткое описание (EN)"
+msgstr ""
+
+msgid "Краткое описание (LT)"
+msgstr ""
+
+msgid "Краткое описание для карточки"
+msgstr "Short card description"
+
+msgid "Ландшафт и мощение"
+msgstr "Landscape & paving"
+
+msgid "Логотип"
+msgstr ""
+
+msgid "Логотип партнёра / клиента."
+msgstr ""
+
+msgid "Локация"
+msgstr ""
+
+msgid "МРАМОР"
+msgstr "MARBLE"
+
+msgid "Месторождение / регион"
+msgstr "Origin / region"
+
+msgid "Мрамор"
+msgstr "Marble"
+
+msgid "Мрамор и галька"
+msgstr "Marble and pebbles"
+
+msgid "Мы гарантируем безупречный сервис"
+msgstr "We guarantee impeccable service"
+
+msgid "Мы свяжемся с Вами в течение 10–15 минут!"
+msgstr "We will contact you within 10–15 minutes!"
+
+msgid "На главную"
+msgstr "Back to home"
+
+msgid "Навигация"
+msgstr "Navigation"
+
+msgid "Название"
+msgstr ""
+
+msgid "Название (EN)"
+msgstr ""
+
+msgid "Название (LT)"
+msgstr ""
+
+msgid "Название категории"
+msgstr "Category name"
+
+msgid "Название проекта"
+msgstr ""
+
+msgid "Название сайта"
+msgstr ""
+
+msgid "Название: А–Я"
+msgstr "Name: A–Z"
+
+msgid "Назначение"
+msgstr "Application"
+
+msgid "Наименование"
+msgstr "Name"
+
+msgid "Наименование (EN)"
+msgstr ""
+
+msgid "Наименование (LT)"
+msgstr ""
+
+msgid "Найти"
+msgstr "Search"
+
+msgid "Наличие"
+msgstr "Availability"
+
+msgid "Наличие и публикация"
+msgstr "Stock & publication"
+
+msgid "Нам доверяют"
+msgstr "Trusted by"
+
+msgid "Например: +380501234567 или 380501234567"
+msgstr ""
+
+msgid "Например: https://graph.facebook.com/v21.0/<PHONE_NUMBER_ID>/messages или ваш HTTP-шлюз"
+msgstr ""
+
+msgid "Например: sales@stoneportal.local, manager@stoneportal.local"
+msgstr ""
+
+msgid "Настройки сайта"
+msgstr "Site settings"
+
+msgid "Настройки сайта и ключевые метрики главной страницы."
+msgstr ""
+
+msgid "Настройки уведомлений"
+msgstr "Notification settings"
+
+msgid "Настройки уведомлений о новых заявках (Telegram, Email, WhatsApp)."
+msgstr ""
+
+msgid "Натуральный и декоративный камень"
+msgstr "Natural and decorative stone"
+
+msgid "Натуральный песчаник"
+msgstr "Natural sandstone"
+
+msgid "Наш каталог"
+msgstr "Our catalog"
+
+msgid "Наши преимущества"
+msgstr "Our advantages"
+
+msgid "Не удалось отправить заявку. Попробуйте позже."
+msgstr "Failed to send request. Please try again later."
+
+msgid "Нет фото"
+msgstr "No photo"
+
+msgid "Новая"
+msgstr ""
+
+msgid "Новая заявка с сайта"
+msgstr ""
+
+msgid "Номер WhatsApp получателя (международный формат)"
+msgstr ""
+
+msgid "О компании"
+msgstr "About us"
+
+msgid "О нас"
+msgstr "About us"
+
+msgid "Обложка"
+msgstr ""
+
+msgid "Обложка категории"
+msgstr "Category cover"
+
+msgid "Обновлено"
+msgstr ""
+
+msgid "Обновлён"
+msgstr "Updated at"
+
+msgid "Обработана"
+msgstr ""
+
+msgid "Обратный звонок"
+msgstr ""
+
+msgid "Общее"
+msgstr ""
+
+msgid "Онлайн-заявка"
+msgstr "Online request"
+
+msgid "Описание проекта"
+msgstr ""
+
+msgid "Опубликован"
+msgstr "Published"
+
+msgid "Опубликована"
+msgstr "Published"
+
+msgid "Основное (RU)"
+msgstr "Main (RU)"
+
+msgid "Основное назначение"
+msgstr "Main application"
+
+msgid "Основное фото"
+msgstr ""
+
+msgid "Основное фото текстуры"
+msgstr "Main texture photo"
+
+msgid "Оставить заявку"
+msgstr "Submit request"
+
+msgid "Отбираем партии по геометрии, фактуре и прочности."
+msgstr "We select batches by geometry, texture, and strength."
+
+msgid "Отзыв"
+msgstr "Review"
+
+msgid "Отзыв клиента."
+msgstr ""
+
+msgid "Отзывы"
+msgstr "Reviews"
+
+msgid "Отзывы клиентов"
+msgstr "Client reviews"
+
+msgid "Отличный выбор камня и понятная помощь при подборе под проект."
+msgstr "Great stone selection and clear guidance when choosing for a project."
+
+msgid "Отправить запрос"
+msgstr "Send request"
+
+msgid "Отправлять в Telegram"
+msgstr ""
+
+msgid "Отправлять в WhatsApp"
+msgstr ""
+
+msgid "Отправлять на Email"
+msgstr ""
+
+msgid "Оттенок"
+msgstr "Color tone"
+
+msgid "Оттенок (EN)"
+msgstr ""
+
+msgid "Оттенок (LT)"
+msgstr ""
+
+msgid "Оформление и доставка"
+msgstr "Order & delivery"
+
+msgid "Оценка (1–5)"
+msgstr ""
+
+msgid "ПЕСЧАНИК"
+msgstr "SANDSTONE"
+
+msgid "ПЛИТНЯК"
+msgstr "FLAGSTONE"
+
+msgid "ПРОЕКТ №208"
+msgstr "PROJECT #208"
+
+msgid "ПРОЕКТ №304"
+msgstr "PROJECT #304"
+
+msgid "ПРОЕКТ №506"
+msgstr "PROJECT #506"
+
+msgid "ПРЯМЫЕ ПОСТАВКИ"
+msgstr "DIRECT SUPPLIES"
+
+msgid "Партнёр"
+msgstr "Partner"
+
+msgid "Партнёр / Клиент"
+msgstr ""
+
+msgid "Партнёр 01"
+msgstr "Partner 01"
+
+msgid "Партнёр 02"
+msgstr "Partner 02"
+
+msgid "Партнёр 03"
+msgstr "Partner 03"
+
+msgid "Партнёр 04"
+msgstr "Partner 04"
+
+msgid "Партнёр 05"
+msgstr "Partner 05"
+
+msgid "Партнёры и клиенты"
+msgstr "Partners and clients"
+
+msgid "Перевести в статус: В работе"
+msgstr "Set status: In progress"
+
+msgid "Перевести в статус: Закрыта"
+msgstr "Set status: Completed"
+
+msgid "Перевести в статус: Новая"
+msgstr "Set status: New"
+
+msgid "Перевести в статус: Спам"
+msgstr "Set status: Spam"
+
+msgid "Перевод — English (EN)"
+msgstr "Translation — English (EN)"
+
+msgid "Перевод — Lietuvių (LT)"
+msgstr "Translation — Lietuvių (LT)"
+
+msgid "Песчаник"
+msgstr "Sandstone"
+
+msgid "Плитняк"
+msgstr "Flagstone"
+
+msgid "По вашему запросу ничего не найдено."
+msgstr "Nothing found for your query."
+
+msgid "По заданным условиям позиций не найдено."
+msgstr "No items match the selected filters."
+
+msgid "По умолчанию"
+msgstr "Default"
+
+msgid "Под заказ"
+msgstr "Made to order"
+
+msgid "Подбираем породу, толщину и объём под задачу."
+msgstr "We select the stone type, thickness, and volume for your task."
+
+msgid "Подбор камня для проекта"
+msgstr "Stone selection for your project"
+
+msgid "Поддержка и обратная связь"
+msgstr "Support & feedback"
+
+msgid "Подобрать камень"
+msgstr "Select stone"
+
+msgid "Подпись"
+msgstr ""
+
+msgid "Подпись портала в уведомлении"
+msgstr ""
+
+msgid "Подробнее"
+msgstr "Details"
+
+msgid "Подробнее о компании"
+msgstr "More about us"
+
+msgid "Подробное описание"
+msgstr ""
+
+msgid "Подробное описание (EN)"
+msgstr ""
+
+msgid "Подробное описание (LT)"
+msgstr ""
+
+msgid "Подробное описание и рекомендации по укладке"
+msgstr "Detailed description and laying guide"
+
+msgid "Позиция камня"
+msgstr "Stone item"
+
+msgid "Позиция камня / материала в каталоге."
+msgstr ""
+
+msgid "Позиция каталога"
+msgstr ""
+
+msgid "Поиск по каталогу"
+msgstr "Search catalog"
+
+msgid "Поиск по названию камня..."
+msgstr "Search stone by name..."
+
+msgid "Поиск по названию, артикулу, региону..."
+msgstr "Search by name, SKU, origin..."
+
+msgid "Показывать на главной"
+msgstr "Show on home page"
+
+msgid "Полное описание"
+msgstr ""
+
+msgid "Полное описание (EN)"
+msgstr ""
+
+msgid "Полное описание (LT)"
+msgstr ""
+
+msgid "Полное описание раздела"
+msgstr "Full section description"
+
+msgid "Получатели Email (через запятую)"
+msgstr ""
+
+msgid "Помогаем подобрать породу, фактуру и рассчитать объём камня под задачи вашего объекта."
+msgstr "We help select the stone type, texture, and calculate the volume for your project."
+
+msgid "Портфолио"
+msgstr "Portfolio"
+
+msgid "Порядок"
+msgstr "Order"
+
+msgid "Порядок вывода"
+msgstr "Display order"
+
+msgid "Поставки натурального и декоративного камня для фасадов, интерьеров и ландшафта."
+msgstr "Supply of natural and decorative stone for facades, interiors, and landscaping."
+
+msgid "Постоянных клиентов"
+msgstr ""
+
+msgid "Преимущества компании"
+msgstr "Company advantages"
+
+msgid "Преимущество в блоке «О компании»."
+msgstr ""
+
+msgid "Преимущество компании"
+msgstr "Company advantage"
+
+msgid "Префикс темы письма"
+msgstr ""
+
+msgid "Природа работала миллионы лет, чтобы создать совершенные узоры и оттенки, которые мы предлагаем вам воплотить в жизнь в вашем интерьере."
+msgstr "Nature worked for millions of years to create refined patterns and shades that we invite you to bring into your interior."
+
+msgid "Продажа"
+msgstr "Sales"
+
+msgid "Продажа декоративного камня"
+msgstr "Decorative stone sales"
+
+msgid "Продажа декоративного камня — StonePortal"
+msgstr "Decorative Stone Sales — StonePortal"
+
+msgid "Продукция"
+msgstr "Products"
+
+msgid "Проект №208"
+msgstr "Project #208"
+
+msgid "Проект №304"
+msgstr "Project #304"
+
+msgid "Проект №506"
+msgstr "Project #506"
+
+msgid "Прочность и красота в каждом камне!"
+msgstr "Strength and beauty in every stone!"
+
+msgid "Прямые поставки"
+msgstr "Direct supplies"
+
+msgid "Работаем напрямую с карьерами и проверенными производителями."
+msgstr "We work directly with quarries and verified manufacturers."
+
+msgid "Работаем с"
+msgstr "Operating since"
+
+msgid "Работаем с 2006 года"
+msgstr "Operating since 2006"
+
+msgid "Работы"
+msgstr "Projects"
+
+msgid "Расчёт и доставка"
+msgstr "Calculation and delivery"
+
+msgid "Расчёт стоимости"
+msgstr ""
+
+msgid "Рекомендуемый"
+msgstr ""
+
+msgid "Репутация (лет)"
+msgstr ""
+
+msgid "СТАТЕНИНА ЮЛИЯ"
+msgstr "YULIA STATENINA"
+
+msgid "Сайт"
+msgstr ""
+
+msgid "Сайт просто супер. Ребята молодцы, делают свою работу на высоком уровне. Товары всегда новые, цены вполне доступные. Часто проводятся скидки, акции, что особо радует. Буду рекомендовать всем друзьям и близким."
+msgstr "The website is great. The team does top-notch work. The range is always fresh and prices are very fair. Frequent discounts and promotions are a nice bonus. I will gladly recommend them to friends and family."
+
+msgid "Сбросить фильтры"
+msgstr "Reset filters"
+
+msgid "Склад и образцы камня"
+msgstr "Warehouse & stone samples"
+
+msgid "Смотреть каталог"
+msgstr "View catalog"
+
+msgid "Согласие на обработку"
+msgstr ""
+
+msgid "Создан"
+msgstr "Created at"
+
+msgid "Создана"
+msgstr ""
+
+msgid "Сопровождаем на всех этапах сотрудничества и консультируем по укладке и уходу за камнем."
+msgstr "We support you at every stage and advise on installation and stone care."
+
+msgid "Сопровождение"
+msgstr "Ongoing support"
+
+msgid "Сортировка"
+msgstr "Sort by"
+
+msgid "Спам"
+msgstr ""
+
+msgid "Спасибо! Форма отправлена."
+msgstr "Thank you! Your request has been sent."
+
+msgid "Статенина Юлия"
+msgstr "Yulia Statenina"
+
+msgid "Статус"
+msgstr "Status"
+
+msgid "Статус / город"
+msgstr ""
+
+msgid "Статус."
+msgstr "Status."
+
+msgid "Страница отправки"
+msgstr ""
+
+msgid "Текст раздела «О компании»"
+msgstr ""
+
+msgid "Телефон"
+msgstr "Phone"
+
+msgid "Телефон (международный формат)"
+msgstr ""
+
+msgid "Тип заявки"
+msgstr ""
+
+msgid "Товар / Камень"
+msgstr ""
+
+msgid "Толщина"
+msgstr "Thickness"
+
+msgid "Толщина / фракция"
+msgstr "Thickness / fraction"
+
+msgid "Универсальный"
+msgstr "Universal"
+
+msgid "Фасад и цоколь"
+msgstr "Facade & plinth"
+
+msgid "Формируем заказ, аккуратно упаковываем материал и организуем быструю доставку."
+msgstr "We prepare the order, pack the material carefully, and arrange fast delivery."
+
+msgid "Формируем смету и организуем отправку на объект."
+msgstr "We prepare the estimate and arrange delivery to the site."
+
+msgid "Фото"
+msgstr "Photo"
+
+msgid "Фото галереи товара"
+msgstr ""
+
+msgid "Фото проекта"
+msgstr ""
+
+msgid "Фото: {self.product.name}"
+msgstr ""
+
+msgid "Характеристики"
+msgstr ""
+
+msgid "Цена от"
+msgstr "Price from"
+
+msgid "Цена по запросу"
+msgstr "Price on request"
+
+msgid "Цена: по возрастанию"
+msgstr "Price: low to high"
+
+msgid "Цена: по убыванию"
+msgstr "Price: high to low"
+
+msgid "Частный заказчик"
+msgstr "Private client"
+
+msgid "Шаг"
+msgstr "Step"
+
+msgid "Шаг процесса работы (01–03)."
+msgstr ""
+
+msgid "Шаг работы"
+msgstr "Process step"
+
+msgid "Шаги работы"
+msgstr "Process steps"
+
+msgid "Широкий ассортимент"
+msgstr "Wide assortment"
+
+msgid "Элитный мрамор, гранит и оникс со всего мира для эксклюзивных интерьеров."
+msgstr "Premium marble, granite, and onyx from around the world for refined interiors."
+
+msgid "Я ознакомлен(а) с пользовательским соглашением"
+msgstr "I agree to the terms of service"
+
+msgid "видов камня в каталоге"
+msgstr "stone varieties in catalog"
+
+msgid "года"
+msgstr "year"
+
+msgid "декоративного"
+msgstr "decorative"
+
+msgid "индекс удовлетворенности"
+msgstr "satisfaction index"
+
+msgid "камня"
+msgstr "stone"
+
+msgid "м²"
+msgstr ""
+
+msgid "постоянных клиентов"
+msgstr "regular clients"
+
+msgid "срок доставки материалов"
+msgstr "material delivery time"
+
+msgid "тонна"
+msgstr ""
+
+msgid "шт."
+msgstr ""

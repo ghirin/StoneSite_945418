@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 from django.contrib import admin
 from django.utils.html import format_html
 from catalog.models import (
@@ -21,14 +22,14 @@ class StoneCategoryAdmin(admin.ModelAdmin):
     search_fields = ("name", "name_en", "name_lt", "slug")
     prepopulated_fields = {"slug": ("name",)}
     fieldsets = (
-        ("Основное (RU)", {
+        (_("Основное (RU)"), {
             "fields": ("name", "slug", "short_description", "description", "sort_order", "is_active")
         }),
-        ("Перевод — English (EN)", {
+        (_("Перевод — English (EN)"), {
             "classes": ("collapse",),
             "fields": ('name_en', 'short_description_en', 'description_en'),
         }),
-        ("Перевод — Lietuvių (LT)", {
+        (_("Перевод — Lietuvių (LT)"), {
             "classes": ("collapse",),
             "fields": ('name_lt', 'short_description_lt', 'description_lt'),
         }),
@@ -42,17 +43,17 @@ class StoneProductAdmin(admin.ModelAdmin):
     search_fields = ("sku", "name", "name_en", "name_lt", "origin_region", "color_tone")
     prepopulated_fields = {"slug": ("name",)}
     fieldsets = (
-        ("Основное (RU)", {
+        (_("Основное (RU)"), {
             "fields": ("category", "sku", "name", "slug", "origin_region", "color_tone", "thickness_mm", "application", "price", "unit", "summary", "description")
         }),
-        ("Наличие и публикация", {
+        (_("Наличие и публикация"), {
             "fields": ("in_stock", "is_featured", "is_published", "sort_order")
         }),
-        ("Перевод — English (EN)", {
+        (_("Перевод — English (EN)"), {
             "classes": ("collapse",),
             "fields": ('name_en', 'color_tone_en', 'summary_en', 'description_en'),
         }),
-        ("Перевод — Lietuvių (LT)", {
+        (_("Перевод — Lietuvių (LT)"), {
             "classes": ("collapse",),
             "fields": ('name_lt', 'color_tone_lt', 'summary_lt', 'description_lt'),
         }),
@@ -87,7 +88,7 @@ class CallbackRequestAdmin(admin.ModelAdmin):
         "spam": ("🔴", "#7f1d1d", "#fca5a5", "#ef4444"),
     }
 
-    @admin.display(description="Статус", ordering="status")
+    @admin.display(description=_("Статус"), ordering="status")
     def status_badge(self, obj: CallbackRequest):
         icon, bg, fg, border = self.STATUS_STYLES.get(
             obj.status, ("⚪", "#1f2937", "#e5e7eb", "#6b7280")
@@ -105,22 +106,22 @@ class CallbackRequestAdmin(admin.ModelAdmin):
             label,
         )
 
-    @admin.action(description="Перевести в статус: Новая")
+    @admin.action(description=_("Перевести в статус: Новая"))
     def mark_as_new(self, request, queryset):
         updated = queryset.update(status="new")
         self.message_user(request, f"Обновлено заявок («Новая»): {updated}")
 
-    @admin.action(description="Перевести в статус: В работе")
+    @admin.action(description=_("Перевести в статус: В работе"))
     def mark_as_in_progress(self, request, queryset):
         updated = queryset.update(status="in_progress")
         self.message_user(request, f"Обновлено заявок («В работе»): {updated}")
 
-    @admin.action(description="Перевести в статус: Закрыта")
+    @admin.action(description=_("Перевести в статус: Закрыта"))
     def mark_as_completed(self, request, queryset):
         updated = queryset.update(status="completed")
         self.message_user(request, f"Обновлено заявок («Закрыта»): {updated}")
 
-    @admin.action(description="Перевести в статус: Спам")
+    @admin.action(description=_("Перевести в статус: Спам"))
     def mark_as_spam(self, request, queryset):
         updated = queryset.update(status="spam")
         self.message_user(request, f"Обновлено заявок («Спам»): {updated}")
@@ -129,7 +130,7 @@ class CallbackRequestAdmin(admin.ModelAdmin):
 class NotificationSettingsAdmin(admin.ModelAdmin):
     list_display = ("portal_label", "notify_in_telegram", "notify_by_email", "notify_in_whatsapp", "whatsapp_recipient_phone", "updated_at")
     fieldsets = (
-        ("Общее", {
+        (_("Общее"), {
             "fields": ("portal_label",)
         }),
         ("Telegram", {

@@ -1,3 +1,4 @@
+from django.utils.translation import gettext_lazy as _
 """
 Django settings for config project.
 
@@ -168,7 +169,7 @@ JAZZMIN_SETTINGS = {
     "site_header": "StonePortal",
     "site_brand": "StonePortal Admin",
     "welcome_sign": "Панель управления порталом натурального камня",
-    "copyright": "StonePortal",
+    "copyright": "",
     "search_model": ["catalog.StoneProduct", "catalog.CallbackRequest"],
     "show_ui_builder": True,
     "language_chooser": True,  # Включает живой переключатель тем и цветов в правом верхнем углу
@@ -228,3 +229,5 @@ LANGUAGES = [
 ]
 LANGUAGE_CODE = "ru"
 USE_I18N = True
+
+LOCALE_PATHS = [BASE_DIR / "locale"]

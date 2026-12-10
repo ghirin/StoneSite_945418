@@ -1,0 +1,905 @@
+msgid ""
+msgstr "Project-Id-Version: StonePortal\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: lt\n"
+
+msgid "\"Прочность и красота в каждом камне!\""
+msgstr "\"Tvirtumas ir grožis kiekviename akmenyje!\""
+
+msgid "180+"
+msgstr "180+"
+
+msgid "25 metų"
+msgstr "25 metai"
+
+msgid "25 лет"
+msgstr "25 metai"
+
+msgid "250K клиентов"
+msgstr "250K klientų"
+
+msgid "300+ видов камня"
+msgstr "300+ akmens rūšių"
+
+msgid "48ч"
+msgstr "48 val."
+
+msgid "Catalog"
+msgstr "Katalogas"
+
+msgid "Copyright © 2026 StonePortal. Все права защищены."
+msgstr "Copyright © 2026 StonePortal. Visos teisės saugomos."
+
+msgid "StonePortal — Натуральный и декоративный камень"
+msgstr ""
+
+msgid "StonePortal — Продажа декоративного камня"
+msgstr "StonePortal — Dekoratyvinio akmens prekyba"
+
+msgid "URL API шлюза WhatsApp"
+msgstr ""
+
+msgid "WhatsApp Phone Number ID (опционально)"
+msgstr ""
+
+msgid "on-line заявка"
+msgstr "Užklausa internetu"
+
+msgid "Аватар"
+msgstr ""
+
+msgid "Автор"
+msgstr ""
+
+msgid "Активен"
+msgstr ""
+
+msgid "Активно"
+msgstr ""
+
+msgid "Артикул"
+msgstr "Kodas (SKU)"
+
+msgid "Ассортимент"
+msgstr "Asortimentas"
+
+msgid "Без имени"
+msgstr ""
+
+msgid "Безупречной репутации"
+msgstr "Nepriekaištingos reputacijos"
+
+msgid "Более"
+msgstr "Daugiau nei"
+
+msgid "Более 25 лет безупречной репутации"
+msgstr "Daugiau nei 25 metų nepriekaištinga reputacija"
+
+msgid "Более 300 видов камней и материалов для любой строительной задачи."
+msgstr "Daugiau nei 300 akmens rūšių ir medžiagų bet kuriai statybos užduočiai."
+
+msgid "В наличии"
+msgstr "Sandėlyje"
+
+msgid "В наличии на складе"
+msgstr "Yra sandėlyje"
+
+msgid "В работе"
+msgstr ""
+
+msgid "ВАЛУНЫ"
+msgstr "RIEDULIAI"
+
+msgid "Валуны"
+msgstr "Rieduliai"
+
+msgid "Ваше имя"
+msgstr "Jūsų vardas"
+
+msgid "Все категории"
+msgstr "Visos kategorijos"
+
+msgid "Все назначения"
+msgstr "Visa paskirtis"
+
+msgid "Все права защищены."
+msgstr "Visos teisės saugomos."
+
+msgid "Выполненная работа"
+msgstr "Atliktas darbas"
+
+msgid "Выполненные работы"
+msgstr "Atlikti darbai"
+
+msgid "Выполненный проект"
+msgstr ""
+
+msgid "Выполненных работ"
+msgstr "Atliktų darbų"
+
+msgid "ГАЛЬКА"
+msgstr "GARGŽDAS"
+
+msgid "ГРАНИТ"
+msgstr "GRANITAS"
+
+msgid "Галерея товара"
+msgstr ""
+
+msgid "Галька"
+msgstr "Gargždas"
+
+msgid "Главная"
+msgstr "Pradžia"
+
+msgid "Год основания"
+msgstr ""
+
+msgid "Гранит"
+msgstr "Granitas"
+
+msgid "Гранит и плитняк"
+msgstr "Granitas ir skalūnas"
+
+msgid "Дата отзыва"
+msgstr ""
+
+msgid "Декоративный природный камень"
+msgstr "Dekoratyvinis natūralus akmuo"
+
+msgid "Добро пожаловать в нашу компанию, лидера в области продажи строительного камня и облицовочных материалов. Мы предлагаем широкий выбор продукции, включая более 300 видов камня, что позволяет реализовать любые дизайнерские идеи. Благодаря многолетнему опыту и высокому качеству изделий, мы завоевали доверие клиентов в 20 странах. Оперативная доставка и индивидуальный подход — наши приоритеты. Выбирайте надежные материалы для создания прочных и эстетичных проектов вместе с нами!"
+msgstr "Sveiki atvykę į mūsų įmonę — statybinio akmens ir apdailos medžiagų prekybos lyderę. Siūlome platų asortimentą, įskaitant daugiau nei 300 akmens rūšių, leidžiantį įgyvendinti pačias įvairiausias dizaino idėjas. Ilgaamžė patirtis ir aukšta kokybė pelnė klientų pasitikėjimą 20 šalių. Greitas pristatymas ir individualus požiūris — mūsų prioritetai. Rinkitės patikimas medžiagas tvirtiems ir estetiškiems projektams kartu su mumis!"
+
+msgid "Дополнительные фото товара."
+msgstr ""
+
+msgid "Доставка от 48 часов"
+msgstr "Pristatymas nuo 48 val."
+
+msgid "Единица измерения"
+msgstr "Matavimo vienetas"
+
+msgid "Заголовок"
+msgstr ""
+
+msgid "Заголовок шага"
+msgstr ""
+
+msgid "Заказ образцов"
+msgstr ""
+
+msgid "Заказать звонок"
+msgstr "Užsisakyti skambutį"
+
+msgid "Заказать расчёт"
+msgstr "Užsakyti skaičiavimą"
+
+msgid "Заказать расчёт / звонок"
+msgstr "Užsakyti skaičiavimą / skambutį"
+
+msgid "Закрыть"
+msgstr "Uždaryti"
+
+msgid "Заявка клиента"
+msgstr "Kliento užklausa"
+
+msgid "Заявка на обратный звонок / расчёт с поддержкой международных номеров."
+msgstr ""
+
+msgid "Заявки клиентов"
+msgstr "Klientų užklausos"
+
+msgid "Имя"
+msgstr ""
+
+msgid "Индивидуальный подход"
+msgstr "Individualus požiūris"
+
+msgid "Интерьер и камины"
+msgstr "Interjeras ir židiniai"
+
+msgid "Использованный камень"
+msgstr ""
+
+msgid "КОНТРОЛЬ КАЧЕСТВА"
+msgstr "KOKYBĖS KONTROLĖ"
+
+msgid "Как мы работаем"
+msgstr "Kaip mes dirbame"
+
+msgid "Каталог"
+msgstr "Katalogas"
+
+msgid "Каталог камня"
+msgstr "Akmens katalogas"
+
+msgid "Каталог образцов камня"
+msgstr "Akmens pavyzdžių katalogas"
+
+msgid "Категории камня"
+msgstr "Akmens kategorijos"
+
+msgid "Категория"
+msgstr ""
+
+msgid "Категория декоративного и строительного камня."
+msgstr ""
+
+msgid "Категория камня"
+msgstr "Akmens kategorija"
+
+msgid "Кейс выполненных работ."
+msgstr ""
+
+msgid "Ключевые преимущества"
+msgstr "Pagrindiniai privalumai"
+
+msgid "Коллекция натурального камня"
+msgstr "Natūralaus akmens kolekcija"
+
+msgid "Комментарий"
+msgstr ""
+
+msgid "Консультации и помощь в подборе оптимальных решений для вашего проекта."
+msgstr "Konsultacijos ir pagalba parenkant geriausius sprendimus jūsų projektui."
+
+msgid "Консультация и выбор"
+msgstr "Konsultacija ir pasirinkimas"
+
+msgid "Консультируем на всех этапах укладки и ухода."
+msgstr "Konsultuojame visais klojimo ir priežiūros etapais."
+
+msgid "Контактный email"
+msgstr ""
+
+msgid "Контактный телефон"
+msgstr ""
+
+msgid "Контакты"
+msgstr "Kontaktai"
+
+msgid "Контроль качества"
+msgstr "Kokybės kontrolė"
+
+msgid "Краткое описание"
+msgstr "Trumpas aprašymas"
+
+msgid "Краткое описание (EN)"
+msgstr ""
+
+msgid "Краткое описание (LT)"
+msgstr ""
+
+msgid "Краткое описание для карточки"
+msgstr "Trumpas aprašymas kortelei"
+
+msgid "Ландшафт и мощение"
+msgstr "Apželdinimas ir grindinys"
+
+msgid "Логотип"
+msgstr ""
+
+msgid "Логотип партнёра / клиента."
+msgstr ""
+
+msgid "Локация"
+msgstr ""
+
+msgid "МРАМОР"
+msgstr "MARMURAS"
+
+msgid "Месторождение / регион"
+msgstr "Kilme / regionas"
+
+msgid "Мрамор"
+msgstr "Marmuras"
+
+msgid "Мрамор и галька"
+msgstr "Marmuras ir gargždas"
+
+msgid "Мы гарантируем безупречный сервис"
+msgstr "Garantuojame nepriekaištingą aptarnavimą"
+
+msgid "Мы свяжемся с Вами в течение 10–15 минут!"
+msgstr "Susisieksime su Jumis per 10–15 minučių!"
+
+msgid "На главную"
+msgstr "Į pradžią"
+
+msgid "Навигация"
+msgstr "Navigacija"
+
+msgid "Название"
+msgstr ""
+
+msgid "Название (EN)"
+msgstr ""
+
+msgid "Название (LT)"
+msgstr ""
+
+msgid "Название категории"
+msgstr "Kategorijos pavadinimas"
+
+msgid "Название проекта"
+msgstr ""
+
+msgid "Название сайта"
+msgstr ""
+
+msgid "Название: А–Я"
+msgstr "Pavadinimas: A–Ž"
+
+msgid "Назначение"
+msgstr "Paskirtis"
+
+msgid "Наименование"
+msgstr "Pavadinimas"
+
+msgid "Наименование (EN)"
+msgstr ""
+
+msgid "Наименование (LT)"
+msgstr ""
+
+msgid "Найти"
+msgstr "Ieškoti"
+
+msgid "Наличие"
+msgstr "Likutis"
+
+msgid "Наличие и публикация"
+msgstr "Likutis ir publikavimas"
+
+msgid "Нам доверяют"
+msgstr "Mumis pasitiki"
+
+msgid "Например: +380501234567 или 380501234567"
+msgstr ""
+
+msgid "Например: https://graph.facebook.com/v21.0/<PHONE_NUMBER_ID>/messages или ваш HTTP-шлюз"
+msgstr ""
+
+msgid "Например: sales@stoneportal.local, manager@stoneportal.local"
+msgstr ""
+
+msgid "Настройки сайта"
+msgstr "Svetainės nustatymai"
+
+msgid "Настройки сайта и ключевые метрики главной страницы."
+msgstr ""
+
+msgid "Настройки уведомлений"
+msgstr "Pranešimų nustatymai"
+
+msgid "Настройки уведомлений о новых заявках (Telegram, Email, WhatsApp)."
+msgstr ""
+
+msgid "Натуральный и декоративный камень"
+msgstr "Natūralus ir dekoratyvinis akmuo"
+
+msgid "Натуральный песчаник"
+msgstr "Natūralus smiltainis"
+
+msgid "Наш каталог"
+msgstr "Mūsų katalogas"
+
+msgid "Наши преимущества"
+msgstr "Mūsų privalumai"
+
+msgid "Не удалось отправить заявку. Попробуйте позже."
+msgstr "Nepavyko išsiųsti užklausos. Bandykite vėliau."
+
+msgid "Нет фото"
+msgstr "Nėra nuotraukos"
+
+msgid "Новая"
+msgstr ""
+
+msgid "Новая заявка с сайта"
+msgstr ""
+
+msgid "Номер WhatsApp получателя (международный формат)"
+msgstr ""
+
+msgid "О компании"
+msgstr "Apie mus"
+
+msgid "О нас"
+msgstr "Apie mus"
+
+msgid "Обложка"
+msgstr ""
+
+msgid "Обложка категории"
+msgstr "Kategorijos viršelis"
+
+msgid "Обновлено"
+msgstr ""
+
+msgid "Обновлён"
+msgstr "Atnaujinta"
+
+msgid "Обработана"
+msgstr ""
+
+msgid "Обратный звонок"
+msgstr ""
+
+msgid "Общее"
+msgstr ""
+
+msgid "Онлайн-заявка"
+msgstr "Užklausa internetu"
+
+msgid "Описание проекта"
+msgstr ""
+
+msgid "Опубликован"
+msgstr "Paskelbtas"
+
+msgid "Опубликована"
+msgstr "Paskelbta"
+
+msgid "Основное (RU)"
+msgstr "Pagrindinė (RU)"
+
+msgid "Основное назначение"
+msgstr "Pagrindinė paskirtis"
+
+msgid "Основное фото"
+msgstr ""
+
+msgid "Основное фото текстуры"
+msgstr "Pagrindinė faktūros nuotrauka"
+
+msgid "Оставить заявку"
+msgstr "Pateikti užklausą"
+
+msgid "Отбираем партии по геометрии, фактуре и прочности."
+msgstr "Partijas atrenkame pagal geometriją, faktūrą ir tvirtumą."
+
+msgid "Отзыв"
+msgstr "Atsiliepimas"
+
+msgid "Отзыв клиента."
+msgstr ""
+
+msgid "Отзывы"
+msgstr "Atsiliepimai"
+
+msgid "Отзывы клиентов"
+msgstr "Klientų atsiliepimai"
+
+msgid "Отличный выбор камня и понятная помощь при подборе под проект."
+msgstr "Puikus akmens pasirinkimas ir aiški pagalba parenkant projektui."
+
+msgid "Отправить запрос"
+msgstr "Siųsti užklausą"
+
+msgid "Отправлять в Telegram"
+msgstr ""
+
+msgid "Отправлять в WhatsApp"
+msgstr ""
+
+msgid "Отправлять на Email"
+msgstr ""
+
+msgid "Оттенок"
+msgstr "Atspalvis"
+
+msgid "Оттенок (EN)"
+msgstr ""
+
+msgid "Оттенок (LT)"
+msgstr ""
+
+msgid "Оформление и доставка"
+msgstr "Užsakymas ir pristatymas"
+
+msgid "Оценка (1–5)"
+msgstr ""
+
+msgid "ПЕСЧАНИК"
+msgstr "SMILTAINIS"
+
+msgid "ПЛИТНЯК"
+msgstr "SKALŪNAS"
+
+msgid "ПРОЕКТ №208"
+msgstr "PROJEKTAS NR. 208"
+
+msgid "ПРОЕКТ №304"
+msgstr "PROJEKTAS NR. 304"
+
+msgid "ПРОЕКТ №506"
+msgstr "PROJEKTAS NR. 506"
+
+msgid "ПРЯМЫЕ ПОСТАВКИ"
+msgstr "TIESIOGINIAI TIEKIMAI"
+
+msgid "Партнёр"
+msgstr "Partneris"
+
+msgid "Партнёр / Клиент"
+msgstr ""
+
+msgid "Партнёр 01"
+msgstr "Partneris 01"
+
+msgid "Партнёр 02"
+msgstr "Partneris 02"
+
+msgid "Партнёр 03"
+msgstr "Partneris 03"
+
+msgid "Партнёр 04"
+msgstr "Partneris 04"
+
+msgid "Партнёр 05"
+msgstr "Partneris 05"
+
+msgid "Партнёры и клиенты"
+msgstr "Partneriai ir klientai"
+
+msgid "Перевести в статус: В работе"
+msgstr "Keisti būseną: Vykdoma"
+
+msgid "Перевести в статус: Закрыта"
+msgstr "Keisti būseną: Užbaigta"
+
+msgid "Перевести в статус: Новая"
+msgstr "Keisti būseną: Nauja"
+
+msgid "Перевести в статус: Спам"
+msgstr "Keisti būseną: Šlamštas"
+
+msgid "Перевод — English (EN)"
+msgstr "Vertimas — English (EN)"
+
+msgid "Перевод — Lietuvių (LT)"
+msgstr "Vertimas — Lietuvių (LT)"
+
+msgid "Песчаник"
+msgstr "Smiltainis"
+
+msgid "Плитняк"
+msgstr "Skalūnas"
+
+msgid "По вашему запросу ничего не найдено."
+msgstr "Pagal jūsų užklausą nieko nerasta."
+
+msgid "По заданным условиям позиций не найдено."
+msgstr "Pagal pasirinktus kriterijus prekių nerasta."
+
+msgid "По умолчанию"
+msgstr "Numatytasis"
+
+msgid "Под заказ"
+msgstr "Pagal užsakymą"
+
+msgid "Подбираем породу, толщину и объём под задачу."
+msgstr "Parenkame akmens rūšį, storį ir kiekį pagal užduotį."
+
+msgid "Подбор камня для проекта"
+msgstr "Akmens parinkimas projektui"
+
+msgid "Поддержка и обратная связь"
+msgstr "Pagalba ir grįžtamasis ryšys"
+
+msgid "Подобрать камень"
+msgstr "Parinkti akmenį"
+
+msgid "Подпись"
+msgstr ""
+
+msgid "Подпись портала в уведомлении"
+msgstr ""
+
+msgid "Подробнее"
+msgstr "Plačiau"
+
+msgid "Подробнее о компании"
+msgstr "Plačiau apie mus"
+
+msgid "Подробное описание"
+msgstr ""
+
+msgid "Подробное описание (EN)"
+msgstr ""
+
+msgid "Подробное описание (LT)"
+msgstr ""
+
+msgid "Подробное описание и рекомендации по укладке"
+msgstr "Išsamus aprašymas ir klojimo rekomendacijos"
+
+msgid "Позиция камня"
+msgstr "Akmens pozicija"
+
+msgid "Позиция камня / материала в каталоге."
+msgstr ""
+
+msgid "Позиция каталога"
+msgstr ""
+
+msgid "Поиск по каталогу"
+msgstr "Paieška kataloge"
+
+msgid "Поиск по названию камня..."
+msgstr "Ieškoti akmens pagal pavadinimą..."
+
+msgid "Поиск по названию, артикулу, региону..."
+msgstr "Ieškoti pagal pavadinimą, kodą, kilmę..."
+
+msgid "Показывать на главной"
+msgstr "Rodyti pagrindiniame"
+
+msgid "Полное описание"
+msgstr ""
+
+msgid "Полное описание (EN)"
+msgstr ""
+
+msgid "Полное описание (LT)"
+msgstr ""
+
+msgid "Полное описание раздела"
+msgstr "Pilnas skyriaus aprašymas"
+
+msgid "Получатели Email (через запятую)"
+msgstr ""
+
+msgid "Помогаем подобрать породу, фактуру и рассчитать объём камня под задачи вашего объекта."
+msgstr "Padedame parinkti akmens rūšį, faktūrą ir apskaičiuoti kiekį jūsų objektui."
+
+msgid "Портфолио"
+msgstr "Portfolio"
+
+msgid "Порядок"
+msgstr "Eiliškumas"
+
+msgid "Порядок вывода"
+msgstr "Rodymo tvarka"
+
+msgid "Поставки натурального и декоративного камня для фасадов, интерьеров и ландшафта."
+msgstr "Natūralaus ir dekoratyvinio akmens tiekimas fasadams, interjerams ir apželdinimui."
+
+msgid "Постоянных клиентов"
+msgstr ""
+
+msgid "Преимущества компании"
+msgstr "Įmonės privalumai"
+
+msgid "Преимущество в блоке «О компании»."
+msgstr ""
+
+msgid "Преимущество компании"
+msgstr "Įmonės privalumas"
+
+msgid "Префикс темы письма"
+msgstr ""
+
+msgid "Природа работала миллионы лет, чтобы создать совершенные узоры и оттенки, которые мы предлагаем вам воплотить в жизнь в вашем интерьере."
+msgstr "Gamta kūrė milijonus metų, kad sukurtų tobulus raštus ir atspalvius, kuriuos kviečiame įkūnyti jūsų interjere."
+
+msgid "Продажа"
+msgstr "Prekyba"
+
+msgid "Продажа декоративного камня"
+msgstr "Dekoratyvinio akmens prekyba"
+
+msgid "Продажа декоративного камня — StonePortal"
+msgstr "Dekoratyvinio akmens prekyba — StonePortal"
+
+msgid "Продукция"
+msgstr "Produkcija"
+
+msgid "Проект №208"
+msgstr "Projektas Nr. 208"
+
+msgid "Проект №304"
+msgstr "Projektas Nr. 304"
+
+msgid "Проект №506"
+msgstr "Projektas Nr. 506"
+
+msgid "Прочность и красота в каждом камне!"
+msgstr "Tvirtumas ir grožis kiekviename akmenyje!"
+
+msgid "Прямые поставки"
+msgstr "Tiesioginiai tiekimai"
+
+msgid "Работаем напрямую с карьерами и проверенными производителями."
+msgstr "Dirbame tiesiogiai su karjerais ir patikimais gamintojais."
+
+msgid "Работаем с"
+msgstr "Dirbame nuo"
+
+msgid "Работаем с 2006 года"
+msgstr "Dirbame nuo 2006 metų"
+
+msgid "Работы"
+msgstr "Darbai"
+
+msgid "Расчёт и доставка"
+msgstr "Skaičiavimas ir pristatymas"
+
+msgid "Расчёт стоимости"
+msgstr ""
+
+msgid "Рекомендуемый"
+msgstr ""
+
+msgid "Репутация (лет)"
+msgstr ""
+
+msgid "СТАТЕНИНА ЮЛИЯ"
+msgstr "JULIJA STATENINA"
+
+msgid "Сайт"
+msgstr ""
+
+msgid "Сайт просто супер. Ребята молодцы, делают свою работу на высоком уровне. Товары всегда новые, цены вполне доступные. Часто проводятся скидки, акции, что особо радует. Буду рекомендовать всем друзьям и близким."
+msgstr "Svetainė tiesiog puiki. Komanda dirba aukščiausiu lygiu. Asortimentas visada atnaujinamas, kainos labai prieinamos. Dažnos nuolaidos ir akcijos ypač džiugina. Tikrai rekomenduosiu draugams ir artimiesiems."
+
+msgid "Сбросить фильтры"
+msgstr "Atstatyti filtrus"
+
+msgid "Склад и образцы камня"
+msgstr "Sandėlis ir akmens pavyzdžiai"
+
+msgid "Смотреть каталог"
+msgstr "Žiūrėti katalogą"
+
+msgid "Согласие на обработку"
+msgstr ""
+
+msgid "Создан"
+msgstr "Sukurta"
+
+msgid "Создана"
+msgstr ""
+
+msgid "Сопровождаем на всех этапах сотрудничества и консультируем по укладке и уходу за камнем."
+msgstr "Lydime visuose bendradarbiavimo etapuose ir konsultuojame dėl klojimo bei priežiūros."
+
+msgid "Сопровождение"
+msgstr "Priežiūra ir konsultacijos"
+
+msgid "Сортировка"
+msgstr "Rikiavimas"
+
+msgid "Спам"
+msgstr ""
+
+msgid "Спасибо! Форма отправлена."
+msgstr "Ačiū! Užklausa išsiųsta."
+
+msgid "Статенина Юлия"
+msgstr "Julija Statenina"
+
+msgid "Статус"
+msgstr "Būsena"
+
+msgid "Статус / город"
+msgstr ""
+
+msgid "Статус."
+msgstr "Būsena."
+
+msgid "Страница отправки"
+msgstr ""
+
+msgid "Текст раздела «О компании»"
+msgstr ""
+
+msgid "Телефон"
+msgstr "Telefonas"
+
+msgid "Телефон (международный формат)"
+msgstr ""
+
+msgid "Тип заявки"
+msgstr ""
+
+msgid "Товар / Камень"
+msgstr ""
+
+msgid "Толщина"
+msgstr "Storis"
+
+msgid "Толщина / фракция"
+msgstr "Storis / frakcija"
+
+msgid "Универсальный"
+msgstr "Universalus"
+
+msgid "Фасад и цоколь"
+msgstr "Fasadas ir cokolis"
+
+msgid "Формируем заказ, аккуратно упаковываем материал и организуем быструю доставку."
+msgstr "Suformuojame užsakymą, kruopščiai supakuojame medžiagas ir pasirūpiname greitu pristatymu."
+
+msgid "Формируем смету и организуем отправку на объект."
+msgstr "Parengiame sąmatą ir suorganizuojame pristatymą į objektą."
+
+msgid "Фото"
+msgstr "Nuotrauka"
+
+msgid "Фото галереи товара"
+msgstr ""
+
+msgid "Фото проекта"
+msgstr ""
+
+msgid "Фото: {self.product.name}"
+msgstr ""
+
+msgid "Характеристики"
+msgstr ""
+
+msgid "Цена от"
+msgstr "Kaina nuo"
+
+msgid "Цена по запросу"
+msgstr "Kaina pagal užklausą"
+
+msgid "Цена: по возрастанию"
+msgstr "Kaina: nuo mažiausios"
+
+msgid "Цена: по убыванию"
+msgstr "Kaina: nuo didžiausios"
+
+msgid "Частный заказчик"
+msgstr "Privatus klientas"
+
+msgid "Шаг"
+msgstr "Žingsnis"
+
+msgid "Шаг процесса работы (01–03)."
+msgstr ""
+
+msgid "Шаг работы"
+msgstr "Darbo žingsnis"
+
+msgid "Шаги работы"
+msgstr "Darbo žingsniai"
+
+msgid "Широкий ассортимент"
+msgstr "Platus asortimentas"
+
+msgid "Элитный мрамор, гранит и оникс со всего мира для эксклюзивных интерьеров."
+msgstr "Aukščiausios kokybės marmuras, granitas ir oniksas iš viso pasaulio išskirtiniams interjerams."
+
+msgid "Я ознакомлен(а) с пользовательским соглашением"
+msgstr "Sutinku su naudojimosi taisyklėmis"
+
+msgid "видов камня в каталоге"
+msgstr "akmens rūšių kataloge"
+
+msgid "года"
+msgstr "metų"
+
+msgid "декоративного"
+msgstr "dekoratyvinio"
+
+msgid "индекс удовлетворенности"
+msgstr "pasitenkinimo indeksas"
+
+msgid "камня"
+msgstr "akmens"
+
+msgid "м²"
+msgstr ""
+
+msgid "постоянных клиентов"
+msgstr "nuolatinių klientų"
+
+msgid "срок доставки материалов"
+msgstr "medžiagų pristatymo laikas"
+
+msgid "тонна"
+msgstr ""
+
+msgid "шт."
+msgstr ""
