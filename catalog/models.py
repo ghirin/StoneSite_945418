@@ -260,3 +260,56 @@ class CallbackRequest(models.Model):
     def __str__(self) -> str:
         label = self.name.strip() or "Без имени"
         return f"#{self.pk} {label} — {self.phone}"
+
+class NotificationSettings(models.Model):
+    """Настройки уведомлений о новых заявках (Telegram, Email, WhatsApp)."""
+    portal_label = models.CharField(
+        "Подпись портала в уведомлении",
+        max_length=160,
+        default="StonePortal — Натуральный и декоративный камень",
+    )
+    notify_in_telegram = models.BooleanField("Отправлять в Telegram", default=False)
+    telegram_bot_token = models.CharField("Telegram Bot Token", max_length=200, blank=True)
+    telegram_chat_id = models.CharField("Telegram Chat ID / Channel ID", max_length=80, blank=True)
+
+    notify_by_email = models.BooleanField("Отправлять на Email", default=False)
+    email_recipients = models.CharField(
+        "Получатели Email (через запятую)",
+        max_length=300,
+        blank=True,
+        help_text="Например: sales@stoneportal.local, manager@stoneportal.local",
+    )
+    email_subject_prefix = models.CharField(
+        "Префикс темы письма",
+        max_length=120,
+        default="Новая заявка с сайта",
+    )
+
+    notify_in_whatsapp = models.BooleanField("Отправлять в WhatsApp", default=False)
+    whatsapp_recipient_phone = models.CharField(
+        "Номер WhatsApp получателя (международный формат)",
+        max_length=32,
+        blank=True,
+        help_text="Например: +380501234567 или 380501234567",
+    )
+    whatsapp_api_url = models.CharField(
+        "URL API шлюза WhatsApp",
+        max_length=300,
+        blank=True,
+        help_text="Например: https://graph.facebook.com/v21.0/<PHONE_NUMBER_ID>/messages или ваш HTTP-шлюз",
+    )
+    whatsapp_api_token = models.CharField("Bearer Token / API Key WhatsApp", max_length=300, blank=True)
+    whatsapp_phone_number_id = models.CharField(
+        "WhatsApp Phone Number ID (опционально)",
+        max_length=80,
+        blank=True,
+    )
+
+    updated_at = models.DateTimeField("Обновлено", auto_now=True)
+
+    class Meta:
+        verbose_name = "Настройки уведомлений"
+        verbose_name_plural = "Настройки уведомлений"
+
+    def __str__(self) -> str:
+        return self.portal_label or "Настройки уведомлений"

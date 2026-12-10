@@ -4,13 +4,14 @@ from typing import Optional
 
 import django
 from asgiref.sync import sync_to_async
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup()
 
+from api.notifications import dispatch_lead_notifications
 from catalog.models import (  # noqa: E402
     CallbackRequest,
     PartnerLogo,
@@ -207,7 +208,7 @@ async def list_partners() -> list[dict]:
 
 
 @app.post("/api/v1/leads/callback", status_code=201)
-async def create_callback_lead(payload: CallbackLeadIn) -> dict:
+async def create_callback_lead(payload: CallbackLeadIn, background_tasks: BackgroundTasks) -> dict:
     if not payload.agreed:
         raise HTTPException(status_code=400, detail="Agreement is required")
     try:
@@ -233,7 +234,20 @@ async def create_callback_lead(payload: CallbackLeadIn) -> dict:
             comment=payload.comment.strip(),
             source_url=payload.source_url.strip(),
         )
-        return lead.id
+        type_label = lead.get_request_type_display()
+        product_title = product_obj.name if product_obj else None
+        return lead.id, type_label, product_title
 
-    lead_id = await _save()
+    lead_id, type_label, product_title = await _save()
+
+    background_tasks.add_task(
+        dispatch_lead_notifications,
+        name=payload.name.strip(),
+        phone=normalized_phone,
+        request_type_label=type_label,
+        product_title=product_title,
+        comment=payload.comment.strip(),
+        source_url=payload.source_url.strip(),
+    )
+
     return {"ok": True, "id": lead_id, "message": "Заявка успешно отправлена!"}
