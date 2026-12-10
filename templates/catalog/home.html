@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n stone_i18n %}
 
-{% block title %}{% trans "Продажа декоративного камня — StonePortal" %}{% endblock %}
+{% block title %}{{ "Продажа декоративного камня — StonePortal"|tr }}{% endblock %}
 
 {% block content %}
     {% include "catalog/sections/hero.html" %}

@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n stone_i18n %}
 
 <div id="callback-modal"
      data-callback-url="http://127.0.0.1:8001/api/v1/leads/callback"
@@ -7,41 +7,41 @@
     <div class="w-full max-w-md rounded-2xl bg-stone-900 border border-stone-800 p-6 md:p-8 text-stone-100 relative">
         <button type="button" data-close-callback
                 class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl leading-none"
-                aria-label="{% trans 'Закрыть' %}">&times;</button>
+                aria-label="{{ "Закрыть"|tr }}">&times;</button>
 
         <h3 id="callback-title" class="text-2xl font-light uppercase tracking-wide mb-2">
-            {% trans "Онлайн-заявка" %}
+            {{ "Онлайн-заявка"|tr }}
         </h3>
         <p class="text-xs text-stone-400 mb-6">
-            {% trans "Мы свяжемся с Вами в течение 10–15 минут!" %}
+            {{ "Мы свяжемся с Вами в течение 10–15 минут!"|tr }}
         </p>
 
         <form id="callback-form" class="space-y-4">
             <div>
-                <label class="block text-xs text-stone-400 mb-1" for="lead-name">{% trans "Ваше имя" %}</label>
-                <input id="lead-name" name="name" type="text" placeholder="{% trans 'Ваше имя' %}"
+                <label class="block text-xs text-stone-400 mb-1" for="lead-name">{{ "Ваше имя"|tr }}</label>
+                <input id="lead-name" name="name" type="text" placeholder="{{ "Ваше имя"|tr }}"
                        class="w-full rounded-lg bg-stone-950 border border-stone-800 px-4 py-2.5 text-sm text-stone-100 focus:border-amber-400 focus:outline-none">
             </div>
 
             <div>
-                <label class="block text-xs text-stone-400 mb-1" for="lead-phone">{% trans "Телефон" %} *</label>
+                <label class="block text-xs text-stone-400 mb-1" for="lead-phone">{{ "Телефон"|tr }} *</label>
                 <input id="lead-phone" name="phone" type="tel" required placeholder="+___ __ ___ ____"
                        class="w-full rounded-lg bg-stone-950 border border-stone-800 px-4 py-2.5 text-sm text-stone-100 focus:border-amber-400 focus:outline-none">
             </div>
 
             <label class="flex items-start gap-2.5 text-xs text-stone-400 cursor-pointer">
                 <input type="checkbox" name="agreed" required class="mt-0.5 rounded border-stone-700 bg-stone-950 text-amber-400">
-                <span>{% trans "Я ознакомлен(а) с пользовательским соглашением" %} *</span>
+                <span>{{ "Я ознакомлен(а) с пользовательским соглашением"|tr }} *</span>
             </label>
 
             <button type="submit"
                     class="w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-medium py-3 text-xs uppercase tracking-widest transition">
-                {% trans "Отправить запрос" %}
+                {{ "Отправить запрос"|tr }}
             </button>
         </form>
 
         <p id="callback-success" class="hidden mt-4 text-sm text-emerald-400">
-            {% trans "Спасибо! Форма отправлена." %}
+            {{ "Спасибо! Форма отправлена."|tr }}
         </p>
         <p id="callback-error" class="hidden mt-4 text-sm text-rose-400"></p>
     </div>

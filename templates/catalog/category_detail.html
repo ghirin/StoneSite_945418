@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static stone_i18n %}
 
-{% block title %}{{ category.name }} — StonePortal{% endblock %}
+{% block title %}{{ category.get_name }} — StonePortal{% endblock %}
 
 {% block content %}
 <section class="max-w-7xl mx-auto px-6 py-16 md:py-24 space-y-10">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-800 pb-8">
         <div>
             <a href="/" class="text-xs uppercase tracking-widest text-stone-400 hover:text-amber-400 transition">
-                &larr; {% trans "На главную" %}
+                &larr; {{ "На главную"|tr }}
             </a>
             <h1 class="text-3xl md:text-5xl font-light uppercase tracking-wider text-stone-100 mt-3">
-                {{ category.name }}
+                {{ category.get_name }}
             </h1>
             {% if category.description %}
                 <p class="text-sm text-stone-400 mt-3 max-w-2xl">{{ category.description }}</p>
@@ -19,23 +19,23 @@
         </div>
         <button type="button" data-open-callback
                 class="self-start sm:self-auto rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-medium px-5 py-2.5 text-xs uppercase tracking-widest transition">
-            {% trans "Заказать расчёт" %}
+            {{ "Заказать расчёт"|tr }}
         </button>
     </div>
 
     <form method="get" action="" class="rounded-2xl bg-stone-900/70 border border-stone-800 p-4 md:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         <div class="md:col-span-4">
-            <label for="filter-q" class="sr-only">{% trans "Поиск по каталогу" %}</label>
+            <label for="filter-q" class="sr-only">{{ "Поиск по каталогу"|tr }}</label>
             <input id="filter-q" type="text" name="q" value="{{ search_query }}"
-                   placeholder="{% trans 'Поиск по названию, артикулу, региону...' %}"
+                   placeholder="{{ "Поиск по названию, артикулу, региону..."|tr }}"
                    class="w-full rounded-lg bg-stone-950 border border-stone-800 px-4 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-amber-400 focus:outline-none">
         </div>
 
         <div class="md:col-span-3">
-            <label for="filter-app" class="sr-only">{% trans "Назначение" %}</label>
+            <label for="filter-app" class="sr-only">{{ "Назначение"|tr }}</label>
             <select id="filter-app" name="application"
                     class="w-full rounded-lg bg-stone-950 border border-stone-800 px-3.5 py-2.5 text-sm text-stone-200 focus:border-amber-400 focus:outline-none">
-                <option value="">{% trans "Все назначения" %}</option>
+                <option value="">{{ "Все назначения"|tr }}</option>
                 {% for val, label in application_choices %}
                     <option value="{{ val }}" {% if current_application == val %}selected{% endif %}>{{ label }}</option>
                 {% endfor %}
@@ -43,13 +43,13 @@
         </div>
 
         <div class="md:col-span-3">
-            <label for="filter-sort" class="sr-only">{% trans "Сортировка" %}</label>
+            <label for="filter-sort" class="sr-only">{{ "Сортировка"|tr }}</label>
             <select id="filter-sort" name="sort"
                     class="w-full rounded-lg bg-stone-950 border border-stone-800 px-3.5 py-2.5 text-sm text-stone-200 focus:border-amber-400 focus:outline-none">
-                <option value="">{% trans "По умолчанию" %}</option>
-                <option value="price_asc" {% if current_sort == "price_asc" %}selected{% endif %}>{% trans "Цена: по возрастанию" %}</option>
-                <option value="price_desc" {% if current_sort == "price_desc" %}selected{% endif %}>{% trans "Цена: по убыванию" %}</option>
-                <option value="name_asc" {% if current_sort == "name_asc" %}selected{% endif %}>{% trans "Название: А–Я" %}</option>
+                <option value="">{{ "По умолчанию"|tr }}</option>
+                <option value="price_asc" {% if current_sort == "price_asc" %}selected{% endif %}>{{ "Цена: по возрастанию"|tr }}</option>
+                <option value="price_desc" {% if current_sort == "price_desc" %}selected{% endif %}>{{ "Цена: по убыванию"|tr }}</option>
+                <option value="name_asc" {% if current_sort == "name_asc" %}selected{% endif %}>{{ "Название: А–Я"|tr }}</option>
             </select>
         </div>
 
@@ -57,17 +57,17 @@
             <label class="inline-flex items-center gap-2 text-xs text-stone-300 cursor-pointer select-none">
                 <input type="checkbox" name="in_stock" value="1" {% if only_in_stock %}checked{% endif %}
                        class="rounded border-stone-700 bg-stone-950 text-amber-400 focus:ring-0">
-                <span>{% trans "В наличии" %}</span>
+                <span>{{ "В наличии"|tr }}</span>
             </label>
             <div class="flex items-center gap-2">
                 <button type="submit"
                         class="rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-medium px-4 py-2.5 text-xs uppercase tracking-widest transition">
-                    {% trans "Найти" %}
+                    {{ "Найти"|tr }}
                 </button>
                 {% if search_query or current_application or current_sort or only_in_stock %}
                     <a href="{% url 'catalog:category_detail' category.slug %}"
                        class="rounded-lg border border-stone-700 hover:border-stone-500 text-stone-300 px-3 py-2.5 text-xs transition"
-                       title="{% trans 'Сбросить фильтры' %}">&times;</a>
+                       title="{{ "Сбросить фильтры"|tr }}">&times;</a>
                 {% endif %}
             </div>
         </div>
@@ -79,21 +79,21 @@
                 <a href="{% url 'catalog:product_detail' product.slug %}" class="block">
                     <div class="aspect-[4/3] bg-stone-800 overflow-hidden">
                         {% if product.image %}
-                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <img src="{{ product.image.url }}" alt="{{ product.get_name }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         {% else %}
-                            <img src="{% static 'img/hero-stone.jpg' %}" alt="{{ product.name }}" class="w-full h-full object-cover">
+                            <img src="{% static 'img/hero-stone.jpg' %}" alt="{{ product.get_name }}" class="w-full h-full object-cover">
                         {% endif %}
                     </div>
                     <div class="p-6 space-y-2">
                         <div class="flex items-center justify-between gap-2 text-xs text-stone-400">
-                            <span>{{ product.origin_region|default:category.name }}</span>
+                            <span>{{ product.origin_region|default:category.get_name }}</span>
                             {% if product.thickness_mm %}<span>{{ product.thickness_mm }}</span>{% endif %}
                         </div>
                         <h2 class="text-lg font-medium uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">
-                            {{ product.name }}
+                            {{ product.get_name }}
                         </h2>
-                        {% if product.summary %}
-                            <p class="text-xs text-stone-400 line-clamp-2 leading-relaxed">{{ product.summary }}</p>
+                        {% if product.get_summary %}
+                            <p class="text-xs text-stone-400 line-clamp-2 leading-relaxed">{{ product.get_summary }}</p>
                         {% endif %}
                     </div>
                 </a>
@@ -103,20 +103,20 @@
                             <span class="text-base font-mono text-amber-400">{{ product.price }}</span>
                             <span class="text-xs text-stone-400">/ {{ product.get_unit_display }}</span>
                         {% else %}
-                            <span class="text-xs text-stone-400">{% trans "Цена по запросу" %}</span>
+                            <span class="text-xs text-stone-400">{{ "Цена по запросу"|tr }}</span>
                         {% endif %}
                     </div>
                     <a href="{% url 'catalog:product_detail' product.slug %}"
                        class="text-xs uppercase tracking-widest text-stone-200 hover:text-amber-400 transition">
-                        {% trans "Подробнее" %} &rarr;
+                        {{ "Подробнее"|tr }} &rarr;
                     </a>
                 </div>
             </article>
         {% empty %}
             <div class="col-span-full rounded-2xl bg-stone-900/70 border border-stone-800 p-8 text-stone-400 text-sm flex flex-wrap items-center justify-between gap-4">
-                <span>{% trans "По заданным условиям позиций не найдено." %}</span>
+                <span>{{ "По заданным условиям позиций не найдено."|tr }}</span>
                 <a href="{% url 'catalog:category_detail' category.slug %}" class="text-amber-400 hover:underline">
-                    {% trans "Сбросить фильтры" %}
+                    {{ "Сбросить фильтры"|tr }}
                 </a>
             </div>
         {% endfor %}

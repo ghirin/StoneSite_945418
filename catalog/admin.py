@@ -1,80 +1,62 @@
-from django.utils.html import format_html
 from django.contrib import admin
-from .models import (
+from django.utils.html import format_html
+from catalog.models import (
     CallbackRequest,
     CompanyAdvantage,
+    NotificationSettings,
     PartnerLogo,
     PortfolioProject,
     ProcessStep,
-    ProductImage,
     Review,
-    NotificationSettings,
     SiteSettings,
     StoneCategory,
     StoneProduct,
 )
 
 
-class ProductImageInline(admin.TabularInline):
-    model = ProductImage
-    extra = 1
-
-
-@admin.register(SiteSettings)
-class SiteSettingsAdmin(admin.ModelAdmin):
-    list_display = ("site_name", "founded_year", "clients_count", "completed_projects_count", "reputation_years", "updated_at")
-
-
 @admin.register(StoneCategory)
 class StoneCategoryAdmin(admin.ModelAdmin):
-    list_display = ("name", "slug", "sort_order", "is_featured", "is_active")
-    list_editable = ("sort_order", "is_featured", "is_active")
+    list_display = ("name", "name_en", "name_lt", "slug", "sort_order", "is_active")
+    list_editable = ("sort_order", "is_active")
+    search_fields = ("name", "name_en", "name_lt", "slug")
     prepopulated_fields = {"slug": ("name",)}
-    search_fields = ("name", "slug")
+    fieldsets = (
+        ("Основное (RU)", {
+            "fields": ("name", "slug", "short_description", "description", "sort_order", "is_active")
+        }),
+        ("Перевод — English (EN)", {
+            "classes": ("collapse",),
+            "fields": ('name_en', 'short_description_en', 'description_en'),
+        }),
+        ("Перевод — Lietuvių (LT)", {
+            "classes": ("collapse",),
+            "fields": ('name_lt', 'short_description_lt', 'description_lt'),
+        }),
+    )
 
 
 @admin.register(StoneProduct)
 class StoneProductAdmin(admin.ModelAdmin):
-    list_display = ("sku", "name", "category", "application", "price", "unit", "in_stock", "is_featured", "is_published")
+    list_display = ("sku", "name", "name_en", "name_lt", "category", "price", "unit", "in_stock", "is_featured", "is_published")
     list_filter = ("category", "application", "in_stock", "is_featured", "is_published")
-    list_editable = ("price", "in_stock", "is_featured", "is_published")
+    search_fields = ("sku", "name", "name_en", "name_lt", "origin_region", "color_tone")
     prepopulated_fields = {"slug": ("name",)}
-    search_fields = ("sku", "name", "origin_region", "color_tone")
-    inlines = [ProductImageInline]
-
-
-@admin.register(CompanyAdvantage)
-class CompanyAdvantageAdmin(admin.ModelAdmin):
-    list_display = ("title", "sort_order", "is_active")
-    list_editable = ("sort_order", "is_active")
-
-
-@admin.register(ProcessStep)
-class ProcessStepAdmin(admin.ModelAdmin):
-    list_display = ("title", "sort_order", "is_active")
-    list_editable = ("sort_order", "is_active")
-
-
-@admin.register(PartnerLogo)
-class PartnerLogoAdmin(admin.ModelAdmin):
-    list_display = ("name", "website", "sort_order", "is_active")
-    list_editable = ("sort_order", "is_active")
-
-
-@admin.register(PortfolioProject)
-class PortfolioProjectAdmin(admin.ModelAdmin):
-    list_display = ("title", "slug", "stone_summary", "location", "is_featured", "sort_order")
-    list_editable = ("is_featured", "sort_order")
-    prepopulated_fields = {"slug": ("title",)}
-    search_fields = ("title", "stone_summary", "location")
-
-
-@admin.register(Review)
-class ReviewAdmin(admin.ModelAdmin):
-    list_display = ("author_name", "role_or_city", "rating", "is_featured", "is_published", "created_at")
-    list_filter = ("rating", "is_featured", "is_published")
-    list_editable = ("is_featured", "is_published")
-    search_fields = ("author_name", "text")
+    fieldsets = (
+        ("Основное (RU)", {
+            "fields": ("category", "sku", "name", "slug", "origin_region", "color_tone", "thickness_mm", "application", "price", "unit", "summary", "description")
+        }),
+        ("Наличие и публикация", {
+            "fields": ("in_stock", "is_featured", "is_published", "sort_order")
+        }),
+        ("Перевод — English (EN)", {
+            "classes": ("collapse",),
+            "fields": ('name_en', 'color_tone_en', 'summary_en', 'description_en'),
+        }),
+        ("Перевод — Lietuvių (LT)", {
+            "classes": ("collapse",),
+            "fields": ('name_lt', 'color_tone_lt', 'summary_lt', 'description_lt'),
+        }),
+    )
 
 
 @admin.register(CallbackRequest)
@@ -160,3 +142,27 @@ class NotificationSettingsAdmin(admin.ModelAdmin):
             "fields": ("notify_in_whatsapp", "whatsapp_recipient_phone", "whatsapp_api_url", "whatsapp_api_token", "whatsapp_phone_number_id")
         }),
     )
+
+@admin.register(SiteSettings)
+class SiteSettingsAdmin(admin.ModelAdmin):
+    pass
+
+@admin.register(CompanyAdvantage)
+class CompanyAdvantageAdmin(admin.ModelAdmin):
+    pass
+
+@admin.register(ProcessStep)
+class ProcessStepAdmin(admin.ModelAdmin):
+    pass
+
+@admin.register(PartnerLogo)
+class PartnerLogoAdmin(admin.ModelAdmin):
+    pass
+
+@admin.register(PortfolioProject)
+class PortfolioProjectAdmin(admin.ModelAdmin):
+    pass
+
+@admin.register(Review)
+class ReviewAdmin(admin.ModelAdmin):
+    pass

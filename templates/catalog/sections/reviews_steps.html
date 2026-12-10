@@ -1,4 +1,4 @@
-{% load i18n static %}
+{% load i18n static stone_i18n %}
 
 <section id="reviews-section" class="py-16 md:py-24 border-t border-stone-800/80">
     <div class="max-w-7xl mx-auto px-6 space-y-16">
@@ -6,7 +6,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div class="lg:col-span-6 space-y-8">
                 <h2 class="text-3xl md:text-4xl font-light uppercase tracking-wider text-stone-100">
-                    {% trans "Отзывы" %}
+                    {{ "Отзывы"|tr }}
                 </h2>
 
                 <div class="space-y-6" data-api-endpoint="/api/v1/reviews/?featured=true">
@@ -14,7 +14,7 @@
                         <article class="rounded-2xl bg-stone-900/80 border border-stone-800 p-6 space-y-4">
                             <div class="flex items-center gap-4">
                                 {% if review.avatar %}
-                                    <img src="{{ review.avatar.url }}" alt="{{ review.author_name }}"
+                                    <img src="{{ review.avatar.url }}" alt="{{ review.author_name|tr }}"
                                          class="w-12 h-12 rounded-full object-cover border border-stone-700">
                                 {% else %}
                                     <div class="w-12 h-12 rounded-full bg-stone-800 flex items-center justify-center text-amber-400 font-medium">
@@ -23,15 +23,15 @@
                                 {% endif %}
                                 <div>
                                     <h3 class="text-sm font-medium uppercase tracking-wider text-stone-100">
-                                        {{ review.author_name }}
+                                        {{ review.author_name|tr }}
                                     </h3>
                                     {% if review.role_or_city %}
-                                        <p class="text-xs text-stone-400">{{ review.role_or_city }}</p>
+                                        <p class="text-xs text-stone-400">{{ review.role_or_city|tr }}</p>
                                     {% endif %}
                                 </div>
                             </div>
                             <p class="text-sm text-stone-300 leading-relaxed">
-                                {{ review.text }}
+                                {{ review.text|tr }}
                             </p>
                         </article>
                     {% empty %}
@@ -41,11 +41,11 @@
                                     С
                                 </div>
                                 <h3 class="text-sm font-medium uppercase tracking-wider text-stone-100">
-                                    {% trans "Статенина Юлия" %}
+                                    {{ "Статенина Юлия"|tr }}
                                 </h3>
                             </div>
                             <p class="text-sm text-stone-300 leading-relaxed">
-                                {% trans "Сайт просто супер. Ребята молодцы, делают свою работу на высоком уровне. Товары всегда новые, цены вполне доступные. Часто проводятся скидки, акции, что особо радует. Буду рекомендовать всем друзьям и близким." %}
+                                {{ "Сайт просто супер. Ребята молодцы, делают свою работу на высоком уровне. Товары всегда новые, цены вполне доступные. Часто проводятся скидки, акции, что особо радует. Буду рекомендовать всем друзьям и близким."|tr }}
                             </p>
                         </article>
                     {% endfor %}
@@ -55,29 +55,29 @@
             <div class="lg:col-span-6 space-y-6">
                 <div class="overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 aspect-[3/2]">
                     <img src="{% static 'img/service-samples.jpg' %}"
-                         alt="{% trans 'Каталог образцов камня' %}"
+                         alt="{{ "Каталог образцов камня"|tr }}"
                          class="w-full h-full object-cover">
                 </div>
 
                 <div class="rounded-2xl bg-stone-900 border border-stone-800 p-6 md:p-8 space-y-6">
                     <h3 class="text-xl md:text-2xl font-light uppercase tracking-wide text-stone-100">
-                        {% trans "Мы гарантируем безупречный сервис" %}
+                        {{ "Мы гарантируем безупречный сервис"|tr }}
                     </h3>
 
                     <div class="grid grid-cols-2 gap-6 pt-2">
                         <div>
-                            <div class="text-xs uppercase tracking-widest text-stone-400">{% trans "Более" %}</div>
+                            <div class="text-xs uppercase tracking-widest text-stone-400">{{ "Более"|tr }}</div>
                             <div class="text-3xl md:text-4xl font-light text-amber-400 my-1">
                                 {{ site_settings.completed_projects_count|default:"180+" }}
                             </div>
-                            <div class="text-xs text-stone-400">{% trans "Выполненных работ" %}</div>
+                            <div class="text-xs text-stone-400">{{ "Выполненных работ"|tr }}</div>
                         </div>
                         <div>
-                            <div class="text-xs uppercase tracking-widest text-stone-400">{% trans "Более" %}</div>
+                            <div class="text-xs uppercase tracking-widest text-stone-400">{{ "Более"|tr }}</div>
                             <div class="text-3xl md:text-4xl font-light text-amber-400 my-1">
-                                {{ site_settings.reputation_years|default:"25 лет" }}
+                                {{ site_settings.reputation_years|default:'25 лет'|tr }}
                             </div>
-                            <div class="text-xs text-stone-400">{% trans "Безупречной репутации" %}</div>
+                            <div class="text-xs text-stone-400">{{ "Безупречной репутации"|tr }}</div>
                         </div>
                     </div>
                 </div>
@@ -92,45 +92,45 @@
                             {{ forloop.counter|stringformat:"02d" }}
                         </span>
                         <span class="text-xs uppercase tracking-widest text-stone-500">
-                            {% trans "Шаг" %}
+                            {{ "Шаг"|tr }}
                         </span>
                     </div>
                     <h3 class="text-lg font-medium text-stone-100">
-                        {{ step.title }}
+                        {{ step.title|tr }}
                     </h3>
                     <p class="text-sm text-stone-400 leading-relaxed">
-                        {{ step.description }}
+                        {{ step.description|tr }}
                     </p>
                 </div>
             {% empty %}
                 <div class="rounded-2xl bg-stone-900/70 border border-stone-800 p-6 space-y-4">
                     <div class="flex items-baseline justify-between">
                         <span class="text-3xl font-light font-mono text-amber-400">01</span>
-                        <span class="text-xs uppercase tracking-widest text-stone-500">{% trans "Шаг" %}</span>
+                        <span class="text-xs uppercase tracking-widest text-stone-500">{{ "Шаг"|tr }}</span>
                     </div>
-                    <h3 class="text-lg font-medium text-stone-100">{% trans "Консультация и выбор" %}</h3>
+                    <h3 class="text-lg font-medium text-stone-100">{{ "Консультация и выбор"|tr }}</h3>
                     <p class="text-sm text-stone-400 leading-relaxed">
-                        {% trans "Помогаем подобрать породу, фактуру и рассчитать объём камня под задачи вашего объекта." %}
+                        {{ "Помогаем подобрать породу, фактуру и рассчитать объём камня под задачи вашего объекта."|tr }}
                     </p>
                 </div>
                 <div class="rounded-2xl bg-stone-900/70 border border-stone-800 p-6 space-y-4">
                     <div class="flex items-baseline justify-between">
                         <span class="text-3xl font-light font-mono text-amber-400">02</span>
-                        <span class="text-xs uppercase tracking-widest text-stone-500">{% trans "Шаг" %}</span>
+                        <span class="text-xs uppercase tracking-widest text-stone-500">{{ "Шаг"|tr }}</span>
                     </div>
-                    <h3 class="text-lg font-medium text-stone-100">{% trans "Оформление и доставка" %}</h3>
+                    <h3 class="text-lg font-medium text-stone-100">{{ "Оформление и доставка"|tr }}</h3>
                     <p class="text-sm text-stone-400 leading-relaxed">
-                        {% trans "Формируем заказ, аккуратно упаковываем материал и организуем быструю доставку." %}
+                        {{ "Формируем заказ, аккуратно упаковываем материал и организуем быструю доставку."|tr }}
                     </p>
                 </div>
                 <div class="rounded-2xl bg-stone-900/70 border border-stone-800 p-6 space-y-4">
                     <div class="flex items-baseline justify-between">
                         <span class="text-3xl font-light font-mono text-amber-400">03</span>
-                        <span class="text-xs uppercase tracking-widest text-stone-500">{% trans "Шаг" %}</span>
+                        <span class="text-xs uppercase tracking-widest text-stone-500">{{ "Шаг"|tr }}</span>
                     </div>
-                    <h3 class="text-lg font-medium text-stone-100">{% trans "Поддержка и обратная связь" %}</h3>
+                    <h3 class="text-lg font-medium text-stone-100">{{ "Поддержка и обратная связь"|tr }}</h3>
                     <p class="text-sm text-stone-400 leading-relaxed">
-                        {% trans "Сопровождаем на всех этапах сотрудничества и консультируем по укладке и уходу за камнем." %}
+                        {{ "Сопровождаем на всех этапах сотрудничества и консультируем по укладке и уходу за камнем."|tr }}
                     </p>
                 </div>
             {% endfor %}

@@ -1,31 +1,31 @@
-{% load i18n static %}
+{% load i18n static stone_i18n %}
 
-<section id="hero-section" class="relative overflow-hidden bg-stone-950 border-b border-stone-800/80">
+<section id="hero-section" class="relative overflow-hidden bg-stone-950/60 border-b border-stone-800/80">
     <div class="max-w-7xl mx-auto px-6 pt-16 pb-12 md:pt-24 md:pb-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div class="lg:col-span-8 space-y-6">
                 <span class="inline-block text-xs uppercase tracking-[0.25em] text-amber-400">
-                    {% trans "Более 25 лет безупречной репутации" %}
+                    {{ "Более 25 лет безупречной репутации"|tr }}
                 </span>
 
                 <h1 class="text-4xl sm:text-5xl md:text-7xl font-light uppercase tracking-tight leading-[1.02] text-stone-100">
-                    {% trans "Продажа" %}<br>
-                    {% trans "декоративного" %}<br>
-                    <span class="text-amber-400">{% trans "камня" %}</span>
+                    {{ "Продажа"|tr }}<br>
+                    {{ "декоративного"|tr }}<br>
+                    <span class="text-amber-400">{{ "камня"|tr }}</span>
                 </h1>
 
                 <p class="text-sm md:text-base text-stone-400 max-w-2xl leading-relaxed">
-                    {% trans "Природа работала миллионы лет, чтобы создать совершенные узоры и оттенки, которые мы предлагаем вам воплотить в жизнь в вашем интерьере." %}
+                    {{ "Природа работала миллионы лет, чтобы создать совершенные узоры и оттенки, которые мы предлагаем вам воплотить в жизнь в вашем интерьере."|tr }}
                 </p>
 
                 <div class="pt-2 flex flex-wrap items-center gap-4">
                     <button type="button" data-open-callback
                             class="rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-medium px-7 py-3.5 text-xs uppercase tracking-widest transition">
-                        {% trans "Заказать звонок" %}
+                        {{ "Заказать звонок"|tr }}
                     </button>
                     <a href="#catalog-preview"
                        class="rounded-lg border border-stone-700 hover:border-amber-400/70 text-stone-200 px-7 py-3.5 text-xs uppercase tracking-widest transition">
-                        {% trans "Наш каталог" %}
+                        {{ "Наш каталог"|tr }}
                     </a>
                 </div>
             </div>
@@ -33,7 +33,7 @@
             <div class="lg:col-span-4">
                 <div class="overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 aspect-[4/3]">
                     <img src="{% static 'img/hero-stone.jpg' %}"
-                         alt="{% trans 'Декоративный природный камень' %}"
+                         alt="{{ "Декоративный природный камень"|tr }}"
                          class="w-full h-full object-cover">
                 </div>
             </div>
@@ -50,15 +50,15 @@
             {% empty %}
                 <div class="rounded-2xl bg-stone-900/70 border border-stone-800 p-6">
                     <div class="text-3xl md:text-4xl font-light text-amber-400">300+</div>
-                    <div class="text-xs uppercase tracking-wider text-stone-400 mt-2">{% trans "видов камня в каталоге" %}</div>
+                    <div class="text-xs uppercase tracking-wider text-stone-400 mt-2">{{ "видов камня в каталоге"|tr }}</div>
                 </div>
                 <div class="rounded-2xl bg-stone-900/70 border border-stone-800 p-6">
                     <div class="text-3xl md:text-4xl font-light text-amber-400">95%</div>
-                    <div class="text-xs uppercase tracking-wider text-stone-400 mt-2">{% trans "индекс удовлетворенности" %}</div>
+                    <div class="text-xs uppercase tracking-wider text-stone-400 mt-2">{{ "индекс удовлетворенности"|tr }}</div>
                 </div>
                 <div class="rounded-2xl bg-stone-900/70 border border-stone-800 p-6">
-                    <div class="text-3xl md:text-4xl font-light text-amber-400">48ч</div>
-                    <div class="text-xs uppercase tracking-wider text-stone-400 mt-2">{% trans "срок доставки материалов" %}</div>
+                    <div class="text-3xl md:text-4xl font-light text-amber-400">{{ "48ч"|tr }}</div>
+                    <div class="text-xs uppercase tracking-wider text-stone-400 mt-2">{{ "срок доставки материалов"|tr }}</div>
                 </div>
             {% endfor %}
         </div>

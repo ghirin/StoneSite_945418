@@ -1,3 +1,4 @@
+from django.utils.translation import get_language
 from django.db import models
 from django.urls import reverse
 
@@ -33,6 +34,13 @@ class StoneCategory(models.Model):
     is_active = models.BooleanField("Опубликована", default=True, db_index=True)
     is_featured = models.BooleanField("На главную", default=True, db_index=True)
 
+    name_en = models.CharField("Название (EN)", max_length=120, blank=True)
+    name_lt = models.CharField("Название (LT)", max_length=120, blank=True)
+    short_description_en = models.CharField("Краткое описание (EN)", max_length=240, blank=True)
+    short_description_lt = models.CharField("Краткое описание (LT)", max_length=240, blank=True)
+    description_en = models.TextField("Полное описание (EN)", blank=True)
+    description_lt = models.TextField("Полное описание (LT)", blank=True)
+
     class Meta:
         ordering = ["sort_order", "name"]
         verbose_name = "Категория камня"
@@ -43,6 +51,33 @@ class StoneCategory(models.Model):
 
     def get_absolute_url(self) -> str:
         return reverse("catalog:category_detail", kwargs={"slug": self.slug})
+
+    def _lang(self) -> str:
+        return (get_language() or "ru").lower()
+
+    def get_name(self) -> str:
+        lang = self._lang()
+        if lang.startswith("en") and self.name_en:
+            return self.name_en
+        if lang.startswith("lt") and self.name_lt:
+            return self.name_lt
+        return self.name
+
+    def get_short_description(self) -> str:
+        lang = self._lang()
+        if lang.startswith("en") and getattr(self, "short_description_en", ""):
+            return self.short_description_en
+        if lang.startswith("lt") and getattr(self, "short_description_lt", ""):
+            return self.short_description_lt
+        return getattr(self, "short_description", "")
+
+    def get_description(self) -> str:
+        lang = self._lang()
+        if lang.startswith("en") and self.description_en:
+            return self.description_en
+        if lang.startswith("lt") and self.description_lt:
+            return self.description_lt
+        return self.description
 
 
 class StoneProduct(models.Model):
@@ -90,6 +125,15 @@ class StoneProduct(models.Model):
     created_at = models.DateTimeField("Создан", auto_now_add=True)
     updated_at = models.DateTimeField("Обновлён", auto_now=True)
 
+    name_en = models.CharField("Наименование (EN)", max_length=180, blank=True)
+    name_lt = models.CharField("Наименование (LT)", max_length=180, blank=True)
+    color_tone_en = models.CharField("Оттенок (EN)", max_length=120, blank=True)
+    color_tone_lt = models.CharField("Оттенок (LT)", max_length=120, blank=True)
+    summary_en = models.TextField("Краткое описание (EN)", blank=True)
+    summary_lt = models.TextField("Краткое описание (LT)", blank=True)
+    description_en = models.TextField("Подробное описание (EN)", blank=True)
+    description_lt = models.TextField("Подробное описание (LT)", blank=True)
+
     class Meta:
         ordering = ["sort_order", "-created_at"]
         indexes = [
@@ -103,6 +147,41 @@ class StoneProduct(models.Model):
 
     def get_absolute_url(self) -> str:
         return reverse("catalog:product_detail", kwargs={"slug": self.slug})
+
+    def _lang(self) -> str:
+        return (get_language() or "ru").lower()
+
+    def get_name(self) -> str:
+        lang = self._lang()
+        if lang.startswith("en") and self.name_en:
+            return self.name_en
+        if lang.startswith("lt") and self.name_lt:
+            return self.name_lt
+        return self.name
+
+    def get_color_tone(self) -> str:
+        lang = self._lang()
+        if lang.startswith("en") and getattr(self, "color_tone_en", ""):
+            return self.color_tone_en
+        if lang.startswith("lt") and getattr(self, "color_tone_lt", ""):
+            return self.color_tone_lt
+        return getattr(self, "color_tone", "")
+
+    def get_summary(self) -> str:
+        lang = self._lang()
+        if lang.startswith("en") and getattr(self, "summary_en", ""):
+            return self.summary_en
+        if lang.startswith("lt") and getattr(self, "summary_lt", ""):
+            return self.summary_lt
+        return getattr(self, "summary", "")
+
+    def get_description(self) -> str:
+        lang = self._lang()
+        if lang.startswith("en") and self.description_en:
+            return self.description_en
+        if lang.startswith("lt") and self.description_lt:
+            return self.description_lt
+        return self.description
 
 
 class ProductImage(models.Model):

@@ -1,29 +1,29 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static stone_i18n %}
 
-{% block title %}{{ product.name }} — StonePortal{% endblock %}
+{% block title %}{{ product.get_name }} — StonePortal{% endblock %}
 
 {% block content %}
 <section class="max-w-7xl mx-auto px-6 py-16 md:py-24 space-y-10">
     <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest text-stone-400">
-        <a href="/" class="hover:text-amber-400 transition">{% trans "Главная" %}</a>
+        <a href="/" class="hover:text-amber-400 transition">{{ "Главная"|tr }}</a>
         <span>/</span>
         {% if product.category %}
             <a href="{% url 'catalog:category_detail' product.category.slug %}" class="hover:text-amber-400 transition">
-                {{ product.category.name }}
+                {{ product.category.get_name }}
             </a>
             <span>/</span>
         {% endif %}
-        <span class="text-stone-200">{{ product.name }}</span>
+        <span class="text-stone-200">{{ product.get_name }}</span>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-7 space-y-4">
             <div class="aspect-[4/3] rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden">
                 {% if product.image %}
-                    <img id="main-product-image" src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover transition duration-300">
+                    <img id="main-product-image" src="{{ product.image.url }}" alt="{{ product.get_name }}" class="w-full h-full object-cover transition duration-300">
                 {% else %}
-                    <img id="main-product-image" src="{% static 'img/hero-stone.jpg' %}" alt="{{ product.name }}" class="w-full h-full object-cover transition duration-300">
+                    <img id="main-product-image" src="{% static 'img/hero-stone.jpg' %}" alt="{{ product.get_name }}" class="w-full h-full object-cover transition duration-300">
                 {% endif %}
             </div>
 
@@ -32,13 +32,13 @@
                     {% if product.image %}
                         <button type="button" onclick="setProductImage('{{ product.image.url }}')"
                                 class="aspect-[4/3] rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-400 overflow-hidden transition">
-                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-full object-cover">
+                            <img src="{{ product.image.url }}" alt="{{ product.get_name }}" class="w-full h-full object-cover">
                         </button>
                     {% endif %}
                     {% for img in product.images.all %}
                         <button type="button" onclick="setProductImage('{{ img.image.url }}')"
                                 class="aspect-[4/3] rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-400 overflow-hidden transition">
-                            <img src="{{ img.image.url }}" alt="{{ img.caption|default:product.name }}" class="w-full h-full object-cover">
+                            <img src="{{ img.image.url }}" alt="{{ img.caption|default:product.get_name }}" class="w-full h-full object-cover">
                         </button>
                     {% endfor %}
                 </div>
@@ -51,7 +51,7 @@
                     {{ product.sku }}{% if product.origin_region %} &middot; {{ product.origin_region }}{% endif %}
                 </p>
                 <h1 class="text-3xl font-light uppercase tracking-wider text-stone-100">
-                    {{ product.name }}
+                    {{ product.get_name }}
                 </h1>
             </div>
 
@@ -62,39 +62,39 @@
             {% endif %}
 
             <p class="text-sm text-stone-300 leading-relaxed">
-                {% if product.description %}
-                    {{ product.description|linebreaksbr }}
-                {% elif product.summary %}
-                    {{ product.summary }}
+                {% if product.get_description %}
+                    {{ product.get_description|linebreaksbr }}
+                {% elif product.get_summary %}
+                    {{ product.get_summary }}
                 {% endif %}
             </p>
 
             <dl class="grid grid-cols-2 gap-3 text-xs border-t border-b border-stone-800 py-4">
-                {% if product.color_tone %}
+                {% if product.get_color_tone %}
                     <div>
-                        <dt class="text-stone-500 uppercase tracking-wider">{% trans "Оттенок" %}</dt>
-                        <dd class="text-stone-200 mt-1">{{ product.color_tone }}</dd>
+                        <dt class="text-stone-500 uppercase tracking-wider">{{ "Оттенок"|tr }}</dt>
+                        <dd class="text-stone-200 mt-1">{{ product.get_color_tone }}</dd>
                     </div>
                 {% endif %}
                 {% if product.thickness_mm %}
                     <div>
-                        <dt class="text-stone-500 uppercase tracking-wider">{% trans "Толщина" %}</dt>
+                        <dt class="text-stone-500 uppercase tracking-wider">{{ "Толщина"|tr }}</dt>
                         <dd class="text-stone-200 mt-1">{{ product.thickness_mm }}</dd>
                     </div>
                 {% endif %}
                 <div>
-                    <dt class="text-stone-500 uppercase tracking-wider">{% trans "Назначение" %}</dt>
+                    <dt class="text-stone-500 uppercase tracking-wider">{{ "Назначение"|tr }}</dt>
                     <dd class="text-stone-200 mt-1">{{ product.get_application_display }}</dd>
                 </div>
                 <div>
-                    <dt class="text-stone-500 uppercase tracking-wider">{% trans "Наличие" %}</dt>
-                    <dd class="text-stone-200 mt-1">{% if product.in_stock %}{% trans "В наличии" %}{% else %}{% trans "Под заказ" %}{% endif %}</dd>
+                    <dt class="text-stone-500 uppercase tracking-wider">{{ "Наличие"|tr }}</dt>
+                    <dd class="text-stone-200 mt-1">{% if product.in_stock %}{{ "В наличии"|tr }}{% else %}{{ "Под заказ"|tr }}{% endif %}</dd>
                 </div>
             </dl>
 
             <button type="button" data-open-callback data-product-slug="{{ product.slug }}"
                     class="w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-medium py-3 text-xs uppercase tracking-widest transition">
-                {% trans "Заказать расчёт / звонок" %}
+                {{ "Заказать расчёт / звонок"|tr }}
             </button>
         </div>
     </div>

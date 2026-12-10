@@ -170,7 +170,8 @@ JAZZMIN_SETTINGS = {
     "welcome_sign": "Панель управления порталом натурального камня",
     "copyright": "StonePortal",
     "search_model": ["catalog.StoneProduct", "catalog.CallbackRequest"],
-    "show_ui_builder": True,  # Включает живой переключатель тем и цветов в правом верхнем углу
+    "show_ui_builder": True,
+    "language_chooser": True,  # Включает живой переключатель тем и цветов в правом верхнем углу
     "icons": {
         "auth": "fas fa-users-cog",
         "auth.user": "fas fa-user",
@@ -200,7 +201,6 @@ JAZZMIN_UI_TWEAKS = {
     "navbar_fixed": True,
     "layout_boxed": False,
     "footer_fixed": False,
-    "sidebar_fixed": True,
     "sidebar": "sidebar-dark-warning",
     "sidebar_nav_small_text": False,
     "sidebar_disable_expand": False,
@@ -219,3 +219,12 @@ JAZZMIN_UI_TWEAKS = {
         "success": "btn-success",
     },
 }
+
+# Строго три поддерживаемых языка интерфейса и админки
+LANGUAGES = [
+    ("ru", "Русский"),
+    ("en", "English"),
+    ("lt", "Lietuvių"),
+]
+LANGUAGE_CODE = "ru"
+USE_I18N = True

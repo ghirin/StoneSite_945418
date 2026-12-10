@@ -1,10 +1,10 @@
-{% load i18n %}
+{% load i18n stone_i18n %}
 
-<div class="border-y border-stone-800/80 bg-stone-900/50 py-3 overflow-hidden" aria-label="{% trans 'Ключевые преимущества' %}">
+<div class="border-y border-stone-800/80 bg-stone-900/50 py-3 overflow-hidden" aria-label="{{ "Ключевые преимущества"|tr }}">
     <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-xs uppercase tracking-[0.2em] text-stone-400">
-        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>{% trans "300+ видов камня" %}</span>
-        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>{% trans "Работаем с 2006 года" %}</span>
-        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>{% trans "Доставка от 48 часов" %}</span>
-        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>{% trans "250K клиентов" %}</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>{{ "300+ видов камня"|tr }}</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>{{ "Работаем с 2006 года"|tr }}</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>{{ "Доставка от 48 часов"|tr }}</span>
+        <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>{{ "250K клиентов"|tr }}</span>
     </div>
 </div>

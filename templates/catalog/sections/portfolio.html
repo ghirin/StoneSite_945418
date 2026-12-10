@@ -1,21 +1,21 @@
-{% load i18n static %}
+{% load i18n static stone_i18n %}
 
-<section id="portfolio-section" class="py-16 md:py-24 bg-stone-950 border-t border-stone-800/80">
+<section id="portfolio-section" class="py-16 md:py-24 bg-stone-950/60 border-t border-stone-800/80">
     <div class="max-w-7xl mx-auto px-6 space-y-12">
 
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
                 <span class="text-xs uppercase tracking-[0.25em] text-amber-400 block mb-2">
-                    {% trans "Портфолио" %}
+                    {{ "Портфолио"|tr }}
                 </span>
                 <h2 class="text-3xl md:text-4xl font-light uppercase tracking-wider text-stone-100">
-                    {% trans "Выполненные работы" %}
+                    {{ "Выполненные работы"|tr }}
                 </h2>
             </div>
 
             <button type="button" data-open-callback
                     class="self-start sm:self-auto rounded-lg border border-amber-400/60 text-amber-300 hover:bg-amber-400 hover:text-stone-950 px-5 py-2.5 text-xs uppercase tracking-widest transition">
-                {% trans "Заказать звонок" %}
+                {{ "Заказать звонок"|tr }}
             </button>
         </div>
 
@@ -23,72 +23,72 @@
             {% for project in portfolio_projects %}
                 {% if project.image %}
                     {% static 'img/project-placeholder.jpg' as fallback_proj_img %}
-                    <article data-lightbox-src="{{ project.image.url }}" data-lightbox-title="{{ project.title }}"
+                    <article data-lightbox-src="{{ project.image.url }}" data-lightbox-title="{{ project.title|tr }}"
                              class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
                         <div class="aspect-[3/2] overflow-hidden bg-stone-800">
-                            <img src="{{ project.image.url }}" alt="{{ project.title }}"
+                            <img src="{{ project.image.url }}" alt="{{ project.title|tr }}"
                                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         </div>
                         <div class="p-5 flex items-center justify-between gap-4">
                             <div>
-                                <h3 class="text-base uppercase tracking-wider text-stone-100">{{ project.title }}</h3>
+                                <h3 class="text-base uppercase tracking-wider text-stone-100">{{ project.title|tr }}</h3>
                                 {% if project.stone_summary %}
-                                    <p class="text-xs text-stone-400 mt-1">{{ project.stone_summary }}</p>
+                                    <p class="text-xs text-stone-400 mt-1">{{ project.stone_summary|tr }}</p>
                                 {% endif %}
                             </div>
-                            <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                            <span class="text-amber-400 text-xs uppercase tracking-wider">{{ "Фото"|tr }}</span>
                         </div>
                     </article>
                 {% else %}
-                    <article data-lightbox-src="{% static 'img/project-placeholder.jpg' %}" data-lightbox-title="{{ project.title }}"
+                    <article data-lightbox-src="{% static 'img/project-placeholder.jpg' %}" data-lightbox-title="{{ project.title|tr }}"
                              class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
                         <div class="aspect-[3/2] overflow-hidden bg-stone-800">
-                            <img src="{% static 'img/project-placeholder.jpg' %}" alt="{{ project.title }}"
+                            <img src="{% static 'img/project-placeholder.jpg' %}" alt="{{ project.title|tr }}"
                                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         </div>
                         <div class="p-5 flex items-center justify-between gap-4">
                             <div>
-                                <h3 class="text-base uppercase tracking-wider text-stone-100">{{ project.title }}</h3>
+                                <h3 class="text-base uppercase tracking-wider text-stone-100">{{ project.title|tr }}</h3>
                                 {% if project.stone_summary %}
-                                    <p class="text-xs text-stone-400 mt-1">{{ project.stone_summary }}</p>
+                                    <p class="text-xs text-stone-400 mt-1">{{ project.stone_summary|tr }}</p>
                                 {% endif %}
                             </div>
-                            <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                            <span class="text-amber-400 text-xs uppercase tracking-wider">{{ "Фото"|tr }}</span>
                         </div>
                     </article>
                 {% endif %}
             {% empty %}
-                <article data-lightbox-src="{% static 'img/project-304.jpg' %}" data-lightbox-title="{% trans 'Проект №304' %}"
+                <article data-lightbox-src="{% static 'img/project-304.jpg' %}" data-lightbox-title="{{ "Проект №304"|tr }}"
                          class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
                     <div class="aspect-[3/2] overflow-hidden bg-stone-800">
-                        <img src="{% static 'img/project-304.jpg' %}" alt="{% trans 'Проект №304' %}"
+                        <img src="{% static 'img/project-304.jpg' %}" alt="{{ "Проект №304"|tr }}"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     </div>
                     <div class="p-5 flex items-center justify-between">
-                        <h3 class="text-base uppercase tracking-wider text-stone-100">{% trans "Проект №304" %}</h3>
-                        <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                        <h3 class="text-base uppercase tracking-wider text-stone-100">{{ "Проект №304"|tr }}</h3>
+                        <span class="text-amber-400 text-xs uppercase tracking-wider">{{ "Фото"|tr }}</span>
                     </div>
                 </article>
-                <article data-lightbox-src="{% static 'img/project-208.jpg' %}" data-lightbox-title="{% trans 'Проект №208' %}"
+                <article data-lightbox-src="{% static 'img/project-208.jpg' %}" data-lightbox-title="{{ "Проект №208"|tr }}"
                          class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
                     <div class="aspect-[3/2] overflow-hidden bg-stone-800">
-                        <img src="{% static 'img/project-208.jpg' %}" alt="{% trans 'Проект №208' %}"
+                        <img src="{% static 'img/project-208.jpg' %}" alt="{{ "Проект №208"|tr }}"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     </div>
                     <div class="p-5 flex items-center justify-between">
-                        <h3 class="text-base uppercase tracking-wider text-stone-100">{% trans "Проект №208" %}</h3>
-                        <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                        <h3 class="text-base uppercase tracking-wider text-stone-100">{{ "Проект №208"|tr }}</h3>
+                        <span class="text-amber-400 text-xs uppercase tracking-wider">{{ "Фото"|tr }}</span>
                     </div>
                 </article>
-                <article data-lightbox-src="{% static 'img/project-506.jpg' %}" data-lightbox-title="{% trans 'Проект №506' %}"
+                <article data-lightbox-src="{% static 'img/project-506.jpg' %}" data-lightbox-title="{{ "Проект №506"|tr }}"
                          class="group cursor-pointer overflow-hidden rounded-2xl bg-stone-900 border border-stone-800 hover:border-amber-400/60 transition">
                     <div class="aspect-[3/2] overflow-hidden bg-stone-800">
-                        <img src="{% static 'img/project-506.jpg' %}" alt="{% trans 'Проект №506' %}"
+                        <img src="{% static 'img/project-506.jpg' %}" alt="{{ "Проект №506"|tr }}"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                     </div>
                     <div class="p-5 flex items-center justify-between">
-                        <h3 class="text-base uppercase tracking-wider text-stone-100">{% trans "Проект №506" %}</h3>
-                        <span class="text-amber-400 text-xs uppercase tracking-wider">{% trans "Фото" %}</span>
+                        <h3 class="text-base uppercase tracking-wider text-stone-100">{{ "Проект №506"|tr }}</h3>
+                        <span class="text-amber-400 text-xs uppercase tracking-wider">{{ "Фото"|tr }}</span>
                     </div>
                 </article>
             {% endfor %}

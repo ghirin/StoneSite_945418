@@ -1,4 +1,4 @@
-{% load i18n static %}
+{% load i18n static stone_i18n %}
 
 <section id="trust-section" class="border-t border-stone-800/80">
     <!-- Баннер доверия 250K и цитата -->
@@ -9,16 +9,16 @@
                     {{ site_settings.clients_count|default:"250K" }}
                 </div>
                 <div class="text-sm uppercase tracking-[0.2em] text-stone-300">
-                    {% trans "постоянных клиентов" %}
+                    {{ "постоянных клиентов"|tr }}
                 </div>
             </div>
 
             <div class="lg:col-span-7 space-y-3 border-t lg:border-t-0 lg:border-l border-stone-800 pt-6 lg:pt-0 lg:pl-10">
                 <p class="text-2xl md:text-3xl font-light text-stone-100">
-                    {% trans '"Прочность и красота в каждом камне!"' %}
+                    {{ "\"Прочность и красота в каждом камне!\""|tr }}
                 </p>
                 <p class="text-sm md:text-base text-stone-400 leading-relaxed">
-                    {% trans "Природа работала миллионы лет, чтобы создать совершенные узоры и оттенки, которые мы предлагаем вам воплотить в жизнь в вашем интерьере." %}
+                    {{ "Природа работала миллионы лет, чтобы создать совершенные узоры и оттенки, которые мы предлагаем вам воплотить в жизнь в вашем интерьере."|tr }}
                 </p>
             </div>
         </div>
@@ -37,11 +37,11 @@
                         {% endif %}
                     </div>
                 {% empty %}
-                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 01" %}</span>
-                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 02" %}</span>
-                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 03" %}</span>
-                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 04" %}</span>
-                    <span class="text-xs font-semibold uppercase tracking-widest">{% trans "Партнёр 05" %}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest">{{ "Партнёр 01"|tr }}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest">{{ "Партнёр 02"|tr }}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest">{{ "Партнёр 03"|tr }}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest">{{ "Партнёр 04"|tr }}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest">{{ "Партнёр 05"|tr }}</span>
                 {% endfor %}
             </div>
         </div>

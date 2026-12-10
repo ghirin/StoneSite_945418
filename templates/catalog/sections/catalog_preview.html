@@ -1,17 +1,18 @@
-{% load i18n %}
+{% load stone_i18n %}
+{% load i18n stone_i18n %}
 
 <section id="catalog-preview" class="py-16 md:py-24 border-t border-stone-800/80">
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
 
         <aside class="lg:col-span-3">
             <div class="bg-stone-900/90 border border-stone-800 rounded-2xl p-6 sticky top-28">
-                <p class="text-[11px] uppercase tracking-[0.22em] text-stone-500 mb-4">{% trans "Навигация" %}</p>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-stone-500 mb-4">{{ "Навигация"|tr }}</p>
                 <ul class="space-y-3 text-sm text-stone-300">
-                    <li><a href="/" class="text-amber-400 font-medium">{% trans "Главная" %}</a></li>
-                    <li><a href="#catalog-preview" class="hover:text-amber-300 transition">{% trans "Продукция" %}</a></li>
-                    <li><a href="#about-section" class="hover:text-amber-300 transition">{% trans "О нас" %}</a></li>
-                    <li><a href="#reviews-section" class="hover:text-amber-300 transition">{% trans "Отзывы" %}</a></li>
-                    <li><a href="#portfolio-section" class="hover:text-amber-300 transition">{% trans "Выполненные работы" %}</a></li>
+                    <li><a href="/" class="text-amber-400 font-medium">{{ "Главная"|tr }}</a></li>
+                    <li><a href="#catalog-preview" class="hover:text-amber-300 transition">{{ "Продукция"|tr }}</a></li>
+                    <li><a href="#about-section" class="hover:text-amber-300 transition">{{ "О нас"|tr }}</a></li>
+                    <li><a href="#reviews-section" class="hover:text-amber-300 transition">{{ "Отзывы"|tr }}</a></li>
+                    <li><a href="#portfolio-section" class="hover:text-amber-300 transition">{{ "Выполненные работы"|tr }}</a></li>
                 </ul>
             </div>
         </aside>
@@ -20,15 +21,15 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
                     <span class="text-xs uppercase tracking-[0.25em] text-amber-400 block mb-2">
-                        {% trans "Ассортимент" %}
+                        {{ "Ассортимент"|tr }}
                     </span>
                     <h2 class="text-3xl md:text-4xl font-light uppercase tracking-wide text-stone-100">
-                        {% trans "Наш каталог" %}
+                        {{ "Наш каталог"|tr }}
                     </h2>
                 </div>
                 <button type="button" data-open-callback
                         class="self-start sm:self-auto rounded-lg border border-stone-700 hover:border-amber-400/70 text-stone-200 px-4 py-2 text-xs uppercase tracking-widest transition">
-                    {% trans "Подобрать камень" %}
+                    {{ "Подобрать камень"|tr }}
                 </button>
             </div>
 
@@ -41,55 +42,56 @@
                                 {{ forloop.counter|stringformat:"02d" }}
                             </span>
                             <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">
-                                {{ item.name }}
+                                {{ item.get_name|tr }}
                             </h3>
                         </div>
                         <span class="text-stone-400 group-hover:translate-x-1 group-hover:text-amber-400 transition">&rarr;</span>
                     </a>
                 {% empty %}
-                    <a href="#callback-modal" data-open-callback class="group flex items-center justify-between p-6 rounded-2xl bg-stone-900/80 border border-stone-800 hover:border-amber-400/60 transition">
+                    {% endfor %}
+<a href="#callback-modal" data-open-callback class="group flex items-center justify-between p-6 rounded-2xl bg-stone-900/80 border border-stone-800 hover:border-amber-400/60 transition">
                         <div class="flex items-baseline gap-4">
                             <span class="text-xs font-mono text-amber-400">01</span>
-                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{% trans "Плитняк" %}</h3>
+                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{{ "Плитняк"|tr }}</h3>
                         </div>
                         <span class="text-stone-400 group-hover:translate-x-1 group-hover:text-amber-400 transition">&rarr;</span>
                     </a>
                     <a href="#callback-modal" data-open-callback class="group flex items-center justify-between p-6 rounded-2xl bg-stone-900/80 border border-stone-800 hover:border-amber-400/60 transition">
                         <div class="flex items-baseline gap-4">
                             <span class="text-xs font-mono text-amber-400">02</span>
-                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{% trans "Гранит" %}</h3>
+                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{{ "Гранит"|tr }}</h3>
                         </div>
                         <span class="text-stone-400 group-hover:translate-x-1 group-hover:text-amber-400 transition">&rarr;</span>
                     </a>
                     <a href="#callback-modal" data-open-callback class="group flex items-center justify-between p-6 rounded-2xl bg-stone-900/80 border border-stone-800 hover:border-amber-400/60 transition">
                         <div class="flex items-baseline gap-4">
                             <span class="text-xs font-mono text-amber-400">03</span>
-                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{% trans "Мрамор" %}</h3>
+                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{{ "Мрамор"|tr }}</h3>
                         </div>
                         <span class="text-stone-400 group-hover:translate-x-1 group-hover:text-amber-400 transition">&rarr;</span>
                     </a>
                     <a href="#callback-modal" data-open-callback class="group flex items-center justify-between p-6 rounded-2xl bg-stone-900/80 border border-stone-800 hover:border-amber-400/60 transition">
                         <div class="flex items-baseline gap-4">
                             <span class="text-xs font-mono text-amber-400">04</span>
-                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{% trans "Валуны" %}</h3>
+                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{{ "Валуны"|tr }}</h3>
                         </div>
                         <span class="text-stone-400 group-hover:translate-x-1 group-hover:text-amber-400 transition">&rarr;</span>
                     </a>
                     <a href="#callback-modal" data-open-callback class="group flex items-center justify-between p-6 rounded-2xl bg-stone-900/80 border border-stone-800 hover:border-amber-400/60 transition">
                         <div class="flex items-baseline gap-4">
                             <span class="text-xs font-mono text-amber-400">05</span>
-                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{% trans "Галька" %}</h3>
+                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{{ "Галька"|tr }}</h3>
                         </div>
                         <span class="text-stone-400 group-hover:translate-x-1 group-hover:text-amber-400 transition">&rarr;</span>
                     </a>
                     <a href="#callback-modal" data-open-callback class="group flex items-center justify-between p-6 rounded-2xl bg-stone-900/80 border border-stone-800 hover:border-amber-400/60 transition">
                         <div class="flex items-baseline gap-4">
                             <span class="text-xs font-mono text-amber-400">06</span>
-                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{% trans "Песчаник" %}</h3>
+                            <h3 class="text-lg uppercase tracking-wider text-stone-100 group-hover:text-amber-300 transition">{{ "Песчаник"|tr }}</h3>
                         </div>
                         <span class="text-stone-400 group-hover:translate-x-1 group-hover:text-amber-400 transition">&rarr;</span>
                     </a>
-                {% endfor %}
+                
             </div>
         </div>
 
