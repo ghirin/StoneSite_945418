@@ -20,11 +20,28 @@ from catalog.models import (  # noqa: E402
     StoneProduct,
 )
 
+
+def _get_cors_origins() -> list[str]:
+    env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
+    if os.path.exists(env_path):
+        with open(env_path, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    raw = os.environ.get("CORS_ORIGINS", "http://127.0.0.1:8000,http://localhost:8000").strip()
+    if raw == "*":
+        return ["*"]
+    origins = [o.strip() for o in raw.split(",") if o.strip()]
+    return origins or ["http://127.0.0.1:8000", "http://localhost:8000"]
+
 app = FastAPI(title="StonePortal API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_get_cors_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
