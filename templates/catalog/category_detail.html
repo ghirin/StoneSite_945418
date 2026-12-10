@@ -23,7 +23,57 @@
         </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-api-endpoint="/api/v1/products/?category={{ category.slug }}">
+    <form method="get" action="" class="rounded-2xl bg-stone-900/70 border border-stone-800 p-4 md:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-4">
+            <label for="filter-q" class="sr-only">{% trans "Поиск по каталогу" %}</label>
+            <input id="filter-q" type="text" name="q" value="{{ search_query }}"
+                   placeholder="{% trans 'Поиск по названию, артикулу, региону...' %}"
+                   class="w-full rounded-lg bg-stone-950 border border-stone-800 px-4 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <div class="md:col-span-3">
+            <label for="filter-app" class="sr-only">{% trans "Назначение" %}</label>
+            <select id="filter-app" name="application"
+                    class="w-full rounded-lg bg-stone-950 border border-stone-800 px-3.5 py-2.5 text-sm text-stone-200 focus:border-amber-400 focus:outline-none">
+                <option value="">{% trans "Все назначения" %}</option>
+                {% for val, label in application_choices %}
+                    <option value="{{ val }}" {% if current_application == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="md:col-span-3">
+            <label for="filter-sort" class="sr-only">{% trans "Сортировка" %}</label>
+            <select id="filter-sort" name="sort"
+                    class="w-full rounded-lg bg-stone-950 border border-stone-800 px-3.5 py-2.5 text-sm text-stone-200 focus:border-amber-400 focus:outline-none">
+                <option value="">{% trans "По умолчанию" %}</option>
+                <option value="price_asc" {% if current_sort == "price_asc" %}selected{% endif %}>{% trans "Цена: по возрастанию" %}</option>
+                <option value="price_desc" {% if current_sort == "price_desc" %}selected{% endif %}>{% trans "Цена: по убыванию" %}</option>
+                <option value="name_asc" {% if current_sort == "name_asc" %}selected{% endif %}>{% trans "Название: А–Я" %}</option>
+            </select>
+        </div>
+
+        <div class="md:col-span-2 flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs text-stone-300 cursor-pointer select-none">
+                <input type="checkbox" name="in_stock" value="1" {% if only_in_stock %}checked{% endif %}
+                       class="rounded border-stone-700 bg-stone-950 text-amber-400 focus:ring-0">
+                <span>{% trans "В наличии" %}</span>
+            </label>
+            <div class="flex items-center gap-2">
+                <button type="submit"
+                        class="rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-medium px-4 py-2.5 text-xs uppercase tracking-widest transition">
+                    {% trans "Найти" %}
+                </button>
+                {% if search_query or current_application or current_sort or only_in_stock %}
+                    <a href="{% url 'catalog:category_detail' category.slug %}"
+                       class="rounded-lg border border-stone-700 hover:border-stone-500 text-stone-300 px-3 py-2.5 text-xs transition"
+                       title="{% trans 'Сбросить фильтры' %}">&times;</a>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for product in products %}
             <article class="group rounded-2xl bg-stone-900/90 border border-stone-800 hover:border-amber-400/60 overflow-hidden transition flex flex-col justify-between">
                 <a href="{% url 'catalog:product_detail' product.slug %}" class="block">
@@ -63,8 +113,11 @@
                 </div>
             </article>
         {% empty %}
-            <div class="col-span-full rounded-2xl bg-stone-900/70 border border-stone-800 p-8 text-stone-400 text-sm">
-                {% trans "Позиции в этой категории пока не добавлены." %}
+            <div class="col-span-full rounded-2xl bg-stone-900/70 border border-stone-800 p-8 text-stone-400 text-sm flex flex-wrap items-center justify-between gap-4">
+                <span>{% trans "По заданным условиям позиций не найдено." %}</span>
+                <a href="{% url 'catalog:category_detail' category.slug %}" class="text-amber-400 hover:underline">
+                    {% trans "Сбросить фильтры" %}
+                </a>
             </div>
         {% endfor %}
     </div>

@@ -77,15 +77,39 @@ async def list_featured_categories() -> list[dict]:
 @app.get("/api/v1/products/")
 async def list_products(
     category: Optional[str] = Query(default=None),
+    q: Optional[str] = Query(default=None),
+    application: Optional[str] = Query(default=None),
     in_stock: Optional[bool] = Query(default=None),
+    sort: Optional[str] = Query(default=None),
 ) -> list[dict]:
     @sync_to_async
     def _query():
+        from django.db.models import Q
+
         qs = StoneProduct.objects.filter(is_published=True).select_related("category")
         if category:
             qs = qs.filter(category__slug=category)
+        if q and q.strip():
+            term = q.strip()
+            qs = qs.filter(
+                Q(name__icontains=term)
+                | Q(sku__icontains=term)
+                | Q(origin_region__icontains=term)
+                | Q(color_tone__icontains=term)
+                | Q(summary__icontains=term)
+            )
+        if application and application.strip():
+            qs = qs.filter(application=application.strip())
         if in_stock is not None:
             qs = qs.filter(in_stock=in_stock)
+
+        sort_map = {
+            "price_asc": ("price", "sort_order", "name"),
+            "price_desc": ("-price", "sort_order", "name"),
+            "name_asc": ("name", "sort_order"),
+        }
+        qs = qs.order_by(*sort_map.get(sort or "", ("sort_order", "-created_at")))
+
         return [
             {
                 "id": p.id,
@@ -93,11 +117,12 @@ async def list_products(
                 "name": p.name,
                 "slug": p.slug,
                 "category": p.category.slug,
+                "application": p.application,
                 "price": str(p.price) if p.price is not None else None,
                 "unit": p.unit,
                 "in_stock": p.in_stock,
             }
-            for p in qs.order_by("sort_order", "-created_at")
+            for p in qs
         ]
 
     return await _query()
